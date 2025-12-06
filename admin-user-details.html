@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — User Details</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    display:block;
+    color:white;
+    opacity:0.85;
+    border-bottom:1px solid var(--border);
+    text-decoration:none;
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:25px;
+  }
+
+  /* PROFILE CARD */
+  .profile-card{
+    background:var(--card);
+    padding:20px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    display:flex;
+    gap:20px;
+    align-items:center;
+    margin-bottom:30px;
+  }
+
+  .profile-card img{
+    width:90px;
+    height:90px;
+    border-radius:14px;
+    object-fit:cover;
+  }
+
+  .info{
+    flex:1;
+  }
+
+  .label{
+    opacity:0.7;
+    font-size:13px;
+  }
+
+  .value{
+    font-size:17px;
+    font-weight:800;
+  }
+
+  /* BUTTONS */
+  .action-row{
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    padding:10px 16px;
+    border-radius:10px;
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    font-size:14px;
+  }
+
+  .danger{
+    background:#ff3b3b;
+  }
+
+  /* LIST SECTIONS */
+  .list-wrap{
+    margin-top:35px;
+  }
+
+  .list-title{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:12px;
+  }
+
+  .item{
+    background:#131c2e;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+    border:1px solid var(--border);
+    font-size:14px;
+    opacity:0.9;
+  }
+
+  @media(max-width:800px){
+    .sidebar{display:none;}
+    .main{margin-left:0;}
+    .profile-card{flex-direction:column; text-align:center;}
+    .action-row{justify-content:center;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="admin-users.html" class="side-link">All Users</a>
+  <a href="admin-videos.html" class="side-link">Videos</a>
+  <a href="admin-jobs.html" class="side-link">Jobs</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-reports.html" class="side-link">Reports</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="main">
+
+  <h1>User Details</h1>
+
+  <!-- PROFILE -->
+  <div class="profile-card">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+    <div class="info">
+      <div class="label">Name</div>
+      <div class="value">Samuel Strings</div>
+
+      <div class="label" style="margin-top:10px;">Email</div>
+      <div class="value">strings@example.com</div>
+
+      <div class="label" style="margin-top:10px;">Role</div>
+      <div class="value">Musician</div>
+
+      <div class="action-row">
+        <a href="#" class="btn">Promote to Teacher</a>
+        <a href="#" class="btn danger">Suspend User</a>
+        <a href="#" class="btn danger">Delete Account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER ACTIVITY -->
+  <div class="list-wrap">
+    <div class="list-title">User Activity</div>
+
+    <div class="item">Uploaded 6 showcase videos</div>
+    <div class="item">Applied for 12 job posts</div>
+    <div class="item">Booked 3 live classes</div>
+    <div class="item">Joined 4 community rooms</div>
+    <div class="item">Received 22 followers</div>
+  </div>
+
+</section>
+
+</body>
+</html>

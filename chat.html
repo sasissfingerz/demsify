@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Chat</title>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1120;
+      --accent:#ff6b00;
+      --input:#131c2e;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:white;
+      font-family:Inter, system-ui, Arial;
+      overflow:hidden;
+    }
+
+    .chat-wrapper{
+      margin-top:80px;
+      height:calc(100vh - 80px);
+      display:flex;
+      overflow:hidden;
+    }
+
+    /* SIDEBAR */
+    .chat-sidebar{
+      width:300px;
+      background:var(--card);
+      border-right:1px solid var(--border);
+      display:flex;
+      flex-direction:column;
+    }
+
+    .sidebar-header{
+      padding:16px;
+      font-size:18px;
+      font-weight:700;
+      border-bottom:1px solid var(--border);
+    }
+
+    .search-box{
+      padding:12px;
+    }
+
+    .search-box input{
+      width:100%;
+      padding:10px;
+      background:var(--input);
+      border:1px solid var(--border);
+      border-radius:8px;
+      color:white;
+      outline:none;
+    }
+
+    .chat-list{
+      flex:1;
+      overflow-y:auto;
+      padding:6px;
+    }
+
+    .chat-user{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .chat-user:hover{
+      background:rgba(255,255,255,0.06);
+    }
+
+    .chat-user img{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .user-info{ flex:1; }
+
+    .user-name{
+      font-size:15px;
+      font-weight:600;
+    }
+
+    .user-last{
+      font-size:13px;
+      opacity:0.6;
+      margin-top:2px;
+    }
+
+    .user-time{
+      font-size:12px;
+      opacity:0.5;
+    }
+
+    /* MAIN CHAT AREA */
+    .chat-main{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      background:var(--bg);
+      overflow:hidden;
+    }
+
+    .chat-header{
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      border-bottom:1px solid var(--border);
+      background:var(--card);
+    }
+
+    .chat-header img{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+    }
+
+    .chat-header h2{
+      font-size:16px;
+      margin:0;
+    }
+
+    .chat-header .status{
+      font-size:13px;
+      opacity:0.6;
+    }
+
+    /* MESSAGES */
+    .messages{
+      flex:1;
+      padding:20px;
+      overflow-y:auto;
+    }
+
+    .msg{
+      max-width:70%;
+      padding:10px 14px;
+      border-radius:12px;
+      margin-bottom:12px;
+      font-size:14px;
+      line-height:1.45;
+      word-wrap:break-word;
+    }
+
+    .sent{
+      background:var(--accent);
+      color:white;
+      margin-left:auto;
+      border-bottom-right-radius:2px;
+    }
+
+    .received{
+      background:var(--input);
+      color:white;
+      border-bottom-left-radius:2px;
+    }
+
+    /* EMOJI PANEL */
+    .emoji-panel{
+      display:flex;
+      gap:12px;
+      background:var(--card);
+      padding:10px 14px;
+      margin:0 14px 10px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      overflow-x:auto;
+      white-space:nowrap;
+    }
+
+    .emoji-panel span{
+      cursor:pointer;
+      font-size:22px;
+      transition:0.2s;
+    }
+    .emoji-panel span:hover{
+      transform:scale(1.2);
+    }
+
+    /* INPUT */
+    .chat-input{
+      padding:14px;
+      display:flex;
+      gap:10px;
+      border-top:1px solid var(--border);
+      background:var(--card);
+    }
+
+    .chat-input input{
+      flex:1;
+      padding:12px;
+      border-radius:10px;
+      background:var(--input);
+      border:1px solid var(--border);
+      color:white;
+      outline:none;
+    }
+
+    .send-btn{
+      padding:12px 18px;
+      background:var(--accent);
+      border-radius:10px;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+      color:white;
+      transition:0.25s;
+    }
+
+    .send-btn:hover{
+      opacity:0.85;
+    }
+
+    @media(max-width:900px){
+      .chat-sidebar{ width:240px; }
+    }
+
+    @media(max-width:750px){
+      .chat-sidebar{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(res => res.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<div class="chat-wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="chat-sidebar">
+    <div class="sidebar-header">Chats</div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+    </div>
+
+    <div class="chat-list">
+
+      <div class="chat-user">
+        <img src="https://randomuser.me/api/portraits/women/32.jpg">
+        <div class="user-info">
+          <div class="user-name">Amanda</div>
+          <div class="user-last">Sure! Send it please.</div>
+        </div>
+        <div class="user-time">2m</div>
+      </div>
+
+      <div class="chat-user">
+        <img src="https://randomuser.me/api/portraits/men/29.jpg">
+        <div class="user-info">
+          <div class="user-name">Johnson</div>
+          <div class="user-last">Class tomorrow?</div>
+        </div>
+        <div class="user-time">1h</div>
+      </div>
+
+      <div class="chat-user">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg">
+        <div class="user-info">
+          <div class="user-name">Rose</div>
+          <div class="user-last">Thanks for the lesson!</div>
+        </div>
+        <div class="user-time">3h</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="chat-main">
+
+    <div class="chat-header">
+      <img src="https://randomuser.me/api/portraits/women/32.jpg">
+      <div>
+        <h2>Amanda</h2>
+        <div class="status">Online</div>
+      </div>
+    </div>
+
+    <div class="messages">
+      <div class="msg received">Hey! Are you free today?</div>
+      <div class="msg sent">Yes I am, what's up?</div>
+      <div class="msg received">Mind reviewing my new practice recording?</div>
+      <div class="msg sent">Sure! Send it now 👍</div>
+    </div>
+
+    <div class="emoji-panel">
+      <span>😀</span><span>😁</span><span>😂</span><span>🤣</span>
+      <span>😍</span><span>😎</span><span>🙏</span><span>👏</span>
+      <span>🎶</span><span>🎸</span><span>🎤</span><span>🎹</span><span>🥁</span>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" placeholder="Type a message...">
+      <button class="send-btn">Send</button>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

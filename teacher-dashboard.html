@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Teacher Dashboard</title>
+
+<style>
+  body{
+    margin:0;
+    background:#0f1724;
+    font-family:Inter, system-ui;
+    color:white;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:10px;
+  }
+
+  .sub{
+    opacity:0.7;
+    margin-bottom:30px;
+  }
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+  }
+
+  .card{
+    background:#0b1120;
+    padding:20px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+
+  .card-title{
+    font-size:14px;
+    opacity:0.7;
+  }
+
+  .card-value{
+    margin-top:6px;
+    font-size:26px;
+    font-weight:900;
+    color:#ff6b00;
+  }
+
+  .actions{
+    margin-top:40px;
+  }
+
+  .actions h2{
+    font-size:22px;
+    margin-bottom:12px;
+    font-weight:800;
+  }
+
+  .btn{
+    display:inline-block;
+    background:#ff6b00;
+    padding:14px 24px;
+    border-radius:12px;
+    text-decoration:none;
+    color:white;
+    margin-right:10px;
+    margin-bottom:10px;
+    font-weight:700;
+  }
+
+  .list{
+    margin-top:40px;
+  }
+
+  .list h2{
+    font-size:22px;
+    margin-bottom:12px;
+    font-weight:800;
+  }
+
+  .item{
+    background:#0b1120;
+    padding:16px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.07);
+    margin-bottom:12px;
+  }
+
+  .item-title{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .item-sub{
+    opacity:0.7;
+    font-size:13px;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(t=>navbar.innerHTML=t);
+</script>
+
+<div class="wrap">
+
+  <h1>Teacher Dashboard</h1>
+  <div class="sub">Manage your lessons, students, and live classes.</div>
+
+  <div class="stats">
+
+    <div class="card">
+      <div class="card-title">Total Students</div>
+      <div class="card-value">142</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Uploaded Lessons</div>
+      <div class="card-value">34</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Classes Scheduled</div>
+      <div class="card-value">8</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Earnings</div>
+      <div class="card-value">₦92,400</div>
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <h2>Quick Actions</h2>
+
+    <a href="upload-lesson.html" class="btn">Upload Lesson</a>
+    <a href="schedule-class.html" class="btn">Schedule Class</a>
+    <a href="upcoming-classes.html" class="btn">Manage Classes</a>
+    <a href="library.html" class="btn">Lesson Library</a>
+  </div>
+
+  <div class="list">
+    <h2>Upcoming Classes</h2>
+
+    <div class="item">
+      <div class="item-title">Live Guitar Basics</div>
+      <div class="item-sub">Tomorrow — 4:00 PM</div>
+    </div>
+
+    <div class="item">
+      <div class="item-title">Vocal Warmup Session</div>
+      <div class="item-sub">Friday — 7:00 PM</div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

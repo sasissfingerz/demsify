@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Admin Marketplace</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --danger:#ff3b3b;
+    --border:rgba(255,255,255,0.08);
+    --muted:rgba(255,255,255,0.75);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    height:100vh;
+    background:#0b1120;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    display:block;
+    padding:12px 0;
+    font-size:14px;
+    text-decoration:none;
+    color:white;
+    opacity:0.85;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    color:var(--accent);
+    opacity:1;
+  }
+
+  /* MAIN */
+  .main{
+    width:100%;
+    padding:30px;
+    margin-left:230px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  /* Marketplace cards */
+  .item-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+    margin-bottom:22px;
+    transition:0.25s;
+    display:flex;
+    gap:18px;
+  }
+
+  .item-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+
+  .thumb{
+    width:120px;
+    height:120px;
+    border-radius:12px;
+    object-fit:cover;
+  }
+
+  .item-content{
+    flex:1;
+  }
+
+  .title{
+    font-size:18px;
+    font-weight:700;
+  }
+
+  .meta{
+    opacity:0.75;
+    font-size:14px;
+    margin:6px 0;
+  }
+
+  .price{
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  .status{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:8px;
+    margin-bottom:10px;
+    font-size:12px;
+    font-weight:700;
+    color:white;
+  }
+
+  .approved{ background:#0a5d32; }
+  .pending{ background:#665000; }
+  .flagged{ background:#7a0000; }
+
+  .btn{
+    padding:8px 14px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:800px){
+    .sidebar{ display:none; }
+    .main{ margin-left:0; padding:20px; }
+    .item-card{ flex-direction:column; }
+    .thumb{ width:100%; height:180px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="admin-users.html" class="side-link">Users</a>
+  <a href="admin-teachers.html" class="side-link">Teachers</a>
+  <a href="admin-musicians.html" class="side-link">Musicians</a>
+  <a href="admin-videos.html" class="side-link">Videos</a>
+  <a href="admin-jobs.html" class="side-link">Jobs</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-reports.html" class="side-link">Reports / Flagged</a>
+  <a href="admin-settings.html" class="side-link">Settings</a>
+</div>
+
+
+<!-- MAIN CONTENT -->
+<section class="main">
+
+  <h1>Marketplace Management</h1>
+
+  <!-- ITEM 1 -->
+  <div class="item-card">
+    <img src="https://images.pexels.com/photos/164935/pexels-photo-164935.jpeg" class="thumb">
+
+    <div class="item-content">
+      <div class="title">Acoustic Guitar</div>
+      <div class="meta">Posted by @giftstrings • Ikorodu</div>
+      <div class="price">₦45,000</div>
+      <div class="status approved">Approved</div>
+
+      <a href="admin-item-details.html" class="btn">Review</a>
+    </div>
+  </div>
+
+  <!-- ITEM 2 -->
+  <div class="item-card">
+    <img src="https://images.pexels.com/photos/995301/pexels-photo-995301.jpeg" class="thumb">
+
+    <div class="item-content">
+      <div class="title">Studio Microphone</div>
+      <div class="meta">Posted by @mixmaster • Yaba</div>
+      <div class="price">₦85,000</div>
+      <div class="status pending">Pending Review</div>
+
+      <a href="admin-item-details.html" class="btn">Review</a>
+    </div>
+  </div>
+
+  <!-- ITEM 3 -->
+  <div class="item-card">
+    <img src="https://images.pexels.com/photos/3246/black-and-white-music-white-sound.jpg" class="thumb">
+
+    <div class="item-content">
+      <div class="title">DJ Headphones</div>
+      <div class="meta">Posted by @soundlord • Ajah</div>
+      <div class="price">₦15,500</div>
+      <div class="status flagged">Flagged</div>
+
+      <a href="admin-item-details.html" class="btn">Review</a>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>

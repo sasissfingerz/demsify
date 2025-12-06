@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Job Details</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .job-page{
+    margin-top:120px; /* synced with navbar */
+    max-width:900px;
+    padding:20px 25px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* Employer Header */
+  .header-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+
+  .header-top img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin:0;
+  }
+
+  .sub{
+    opacity:0.75;
+    font-size:15px;
+    margin-top:4px;
+  }
+
+  /* Card */
+  .job-card{
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    margin-top:20px;
+  }
+
+  .label{
+    opacity:0.75;
+    font-size:14px;
+    margin-bottom:4px;
+  }
+
+  .value{
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:14px;
+  }
+
+  /* Tags */
+  .tags{
+    margin:10px 0 18px;
+  }
+
+  .tag{
+    padding:6px 12px;
+    background:#131c2e;
+    border:1px solid rgba(255,255,255,0.13);
+    border-radius:8px;
+    font-size:12px;
+    margin-right:6px;
+    margin-bottom:6px;
+    display:inline-block;
+  }
+
+  /* Description */
+  .desc{
+    margin-top:20px;
+    line-height:1.65;
+    opacity:0.9;
+    font-size:15px;
+  }
+
+  /* Buttons */
+  .btn-wrap{
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    padding:14px 20px;
+    background:var(--accent);
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:15px;
+  }
+
+  .btn:hover{ opacity:0.85; }
+
+  .btn-ghost{
+    padding:14px 20px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:transparent;
+    color:white;
+    font-weight:700;
+    font-size:15px;
+    text-decoration:none;
+  }
+
+  .btn-ghost:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .share-btn{
+    padding:14px 20px;
+    background:#131c2e;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.25);
+    color:white;
+    font-weight:700;
+    font-size:15px;
+    text-decoration:none;
+  }
+
+  .share-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* Related Jobs */
+  .related{
+    margin-top:40px;
+  }
+
+  .related h2{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:16px;
+  }
+
+  .rel-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:16px;
+    text-decoration:none;
+    color:white;
+    display:block;
+    transition:0.25s;
+  }
+
+  .rel-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+
+  .rel-title{
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .rel-sub{
+    opacity:0.7;
+    font-size:14px;
+    margin-top:4px;
+  }
+
+  @media(max-width:700px){
+    .job-page{padding:20px;}
+    h1{font-size:24px;}
+    .btn-wrap{flex-direction:column;}
+    .btn, .btn-ghost, .share-btn{
+      width:100%;
+      text-align:center;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="job-page">
+
+  <!-- Employer Header -->
+  <div class="header-top">
+    <img src="https://randomuser.me/api/portraits/men/42.jpg">
+    <div>
+      <h1>Live Band Guitarist Needed</h1>
+      <div class="sub">Posted by Lagos Music Lounge</div>
+    </div>
+  </div>
+
+  <!-- MAIN JOB CARD -->
+  <div class="job-card">
+
+    <div class="label">Location</div>
+    <div class="value">Victoria Island, Lagos</div>
+
+    <div class="label">Salary</div>
+    <div class="value">₦50,000 per night</div>
+
+    <div class="label">Schedule</div>
+    <div class="value">Weekends only</div>
+
+    <div class="label">Required Skills</div>
+    <div class="value">Guitarist • Live Performance</div>
+
+    <!-- Tags -->
+    <div class="tags">
+      <span class="tag">Lagos</span>
+      <span class="tag">Guitarist</span>
+      <span class="tag">Live Band</span>
+      <span class="tag">Weekend Gig</span>
+    </div>
+
+    <!-- Description -->
+    <div class="desc">
+      We are seeking a skilled guitarist for weekly live band performances.
+      The ideal candidate must be confident performing in front of a crowd,
+      familiar with Afrobeats, Highlife, R&B, and Contemporary music.
+      Transportation included.
+      <br><br>
+      Responsibilities:
+      <br>• Work with band members  
+      <br>• Attend weekly rehearsals  
+      <br>• Play arranged set lists  
+      <br>• Maintain professional presence  
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-wrap">
+      <a href="apply-job.html" class="btn">Apply Now</a>
+      <a href="chat.html" class="btn-ghost">Message Employer</a>
+      <a href="#" class="share-btn">Share Job</a>
+    </div>
+
+  </div>
+
+  <!-- RELATED JOBS -->
+  <div class="related">
+    <h2>Related Jobs</h2>
+
+    <a href="job-details.html" class="rel-card">
+      <div class="rel-title">Keyboardist for Church</div>
+      <div class="rel-sub">Surulere • ₦40,000 monthly</div>
+    </a>
+
+    <a href="job-details.html" class="rel-card">
+      <div class="rel-title">Female Backup Vocalist</div>
+      <div class="rel-sub">Ikeja • ₦30,000 per session</div>
+    </a>
+
+  </div>
+
+</section>
+
+</body>
+</html>

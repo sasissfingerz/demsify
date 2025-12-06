@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Report Review</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter;
+    display:flex;
+  }
+
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:700;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    display:block;
+    color:white;
+    opacity:0.85;
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    color:var(--accent);
+    opacity:1;
+  }
+
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:28px;
+    margin-bottom:20px;
+    font-weight:800;
+  }
+
+  .report-box{
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    margin-bottom:25px;
+  }
+
+  .label{
+    font-size:13px;
+    opacity:0.75;
+  }
+
+  .value{
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  .description{
+    opacity:0.85;
+    font-size:14px;
+    line-height:1.6;
+    margin:10px 0;
+  }
+
+  .actions{
+    margin-top:15px;
+    display:flex;
+    gap:12px;
+  }
+
+  .btn{
+    padding:10px 16px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+    background:var(--accent);
+    color:white;
+    border-radius:10px;
+  }
+
+  .danger{
+    background:#ff3b3b;
+  }
+
+  @media(max-width:800px){
+    .sidebar{display:none;}
+    .main{margin-left:0;}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+  <a href="admin-reports.html" class="side-link">Back to Reports</a>
+</div>
+
+<section class="main">
+
+  <h1>Review Report</h1>
+
+  <div class="report-box">
+
+    <div class="label">Report Type</div>
+    <div class="value">Flagged User</div>
+
+    <div class="label">Reported User</div>
+    <div class="value">@jay</div>
+
+    <div class="label">Reason</div>
+    <p class="description">
+      User was reported for harassment inside the lounge chat during a discussion.
+      The message contained abusive language and threats.
+    </p>
+
+    <div class="label">Reported By</div>
+    <div class="value">@emma</div>
+
+    <div class="label">Time</div>
+    <div class="value">5 minutes ago</div>
+
+    <div class="actions">
+      <a href="#" class="btn danger">Suspend User</a>
+      <a href="#" class="btn">Clear Report</a>
+      <a href="#" class="btn danger">Delete User Account</a>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

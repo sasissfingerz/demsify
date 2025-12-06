@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Edit Item</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --input:#131c2e;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:120px;
+    max-width:900px;
+    padding:20px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+
+  .sub{
+    opacity:0.7;
+    margin-bottom:20px;
+  }
+
+  .box{
+    background:var(--card);
+    border-radius:16px;
+    border:1px solid var(--border);
+    padding:20px;
+  }
+
+  label{
+    font-size:14px;
+    opacity:0.75;
+    margin-bottom:6px;
+    display:block;
+  }
+
+  input, textarea, select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--input);
+    color:white;
+    margin-bottom:18px;
+    font-size:14px;
+  }
+
+  textarea{
+    height:140px;
+    resize:none;
+  }
+
+  .btn{
+    width:100%;
+    background:var(--accent);
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    font-size:15px;
+  }
+
+  .btn:hover{opacity:0.85;}
+
+  .btn-del{
+    margin-top:14px;
+    width:100%;
+    padding:12px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.3);
+    color:#ff6b00;
+    font-weight:700;
+    cursor:pointer;
+    border-radius:12px;
+  }
+
+  .btn-del:hover{
+    border-color:#ff6b00;
+  }
+
+  @media(max-width:700px){
+    .wrap{padding:15px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(h=>document.getElementById("navbar").innerHTML=h);
+</script>
+
+<section class="wrap">
+
+  <h1>Edit Item</h1>
+  <div class="sub">Update pricing, pictures, and details.</div>
+
+  <div class="box">
+
+    <label>Item Title</label>
+    <input type="text" value="Acoustic Guitar">
+
+    <label>Price (₦)</label>
+    <input type="number" value="45000">
+
+    <label>Condition</label>
+    <select>
+      <option>Fairly Used</option>
+      <option>New</option>
+      <option>Used</option>
+    </select>
+
+    <label>Location</label>
+    <input type="text" value="Ikorodu, Lagos">
+
+    <label>Change Image</label>
+    <input type="file">
+
+    <label>Description</label>
+    <textarea>Very clean guitar, good strings, no cracks.</textarea>
+
+    <button class="btn">Save Changes</button>
+    <button class="btn-del" onclick="del()">Delete Item</button>
+
+  </div>
+
+</section>
+
+<script>
+function del(){
+  if(confirm("Delete this item?")){
+    alert("Item deleted (placeholder — connect backend).");
+  }
+}
+</script>
+
+</body>
+</html>

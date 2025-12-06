@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Job Opportunities</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .jobs{
+    margin-top:120px;
+    padding:20px 40px;
+    max-width:1200px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  h1{
+    font-size:36px;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+
+  .sub{
+    opacity:0.7;
+    margin-bottom:25px;
+  }
+
+  /* SEARCH BAR */
+  .search-bar{
+    background:var(--card);
+    padding:12px 16px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+
+  .search-bar input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    font-size:15px;
+    color:white;
+  }
+
+  /* FILTERS */
+  .filters{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    margin-bottom:30px;
+  }
+
+  .filter{
+    background:var(--input);
+    padding:10px 16px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    font-size:14px;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .filter:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .filter.active{
+    background:var(--accent);
+    border-color:var(--accent);
+  }
+
+  /* JOB CARD */
+  .job-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:24px;
+    transition:0.25s;
+    animation:fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .job-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-6px);
+  }
+
+  .job-title{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+
+  .job-company{
+    opacity:0.75;
+    margin-bottom:8px;
+    font-size:14px;
+  }
+
+  .job-info{
+    font-size:15px;
+    opacity:0.85;
+    margin-bottom:14px;
+    line-height:1.6;
+  }
+
+  .tag{
+    padding:6px 12px;
+    background:#131c2e;
+    border-radius:8px;
+    font-size:12px;
+    display:inline-block;
+    margin-right:6px;
+    margin-bottom:6px;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+
+  .job-actions{
+    margin-top:16px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .btn-apply{
+    padding:10px 18px;
+    background:var(--accent);
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  .btn-message{
+    padding:10px 18px;
+    background:#131c2e;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    border:1px solid rgba(255,255,255,0.25);
+    font-weight:600;
+    font-size:14px;
+  }
+
+  .btn-message:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  @media(max-width:700px){
+    .jobs{padding:20px;}
+    h1{font-size:28px;}
+    .job-actions{flex-direction:column;}
+    .btn-apply, .btn-message{width:100%; text-align:center;}
+  }
+
+  /* Empty state */
+  .empty{
+    display:none;
+    text-align:center;
+    opacity:0.65;
+    margin-top:40px;
+    font-size:16px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+.then(r => r.text())
+.then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="jobs">
+
+  <h1>Job Opportunities</h1>
+  <div class="sub">Find gigs, church roles, studio work and more across Nigeria.</div>
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <input id="searchInput" type="text" placeholder="Search for jobs, roles, locations…">
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter active" data-filter="all">All</div>
+    <div class="filter" data-filter="guitarist">Guitarist</div>
+    <div class="filter" data-filter="vocals">Vocalist</div>
+    <div class="filter" data-filter="keyboard">Keyboard</div>
+    <div class="filter" data-filter="live">Live Performance</div>
+    <div class="filter" data-filter="studio">Studio Session</div>
+    <div class="filter" data-filter="lagos">Lagos</div>
+    <div class="filter" data-filter="abuja">Abuja</div>
+  </div>
+
+  <!-- JOB LIST -->
+  <div id="jobList">
+
+    <!-- JOB 1 -->
+    <div class="job-card" data-type="guitarist live lagos">
+      <div class="job-title">Live Band Guitarist Needed</div>
+      <div class="job-company">Lagos Music Lounge</div>
+      <div class="job-info">
+        Skilled guitarist needed for weekend show. Must play Afrobeats, Highlife, Contemporary Pop.<br><br>
+        Location: Victoria Island<br>
+        Salary: ₦50,000 / night<br>
+        Schedule: Weekends
+      </div>
+
+      <div class="tag">Guitarist</div>
+      <div class="tag">Live Performance</div>
+      <div class="tag">Lagos</div>
+
+      <div class="job-actions">
+        <a href="job-details.html" class="btn-apply">Apply Now</a>
+        <a href="chat.html" class="btn-message">Message Employer</a>
+      </div>
+    </div>
+
+    <!-- JOB 2 -->
+    <div class="job-card" data-type="vocals studio lagos">
+      <div class="job-title">Female Backup Vocalist</div>
+      <div class="job-company">Studio One Records</div>
+      <div class="job-info">
+        Female vocalist needed for backup harmonies on a gospel track.<br><br>
+        Location: Ikeja<br>
+        Pay: ₦30,000<br>
+        Duration: 1 session
+      </div>
+
+      <div class="tag">Vocals</div>
+      <div class="tag">Studio Session</div>
+      <div class="tag">Lagos</div>
+
+      <div class="job-actions">
+        <a href="job-details.html" class="btn-apply">Apply Now</a>
+        <a href="chat.html" class="btn-message">Message Employer</a>
+      </div>
+    </div>
+
+    <!-- JOB 3 -->
+    <div class="job-card" data-type="keyboard lagos">
+      <div class="job-title">Keyboardist for Church</div>
+      <div class="job-company">Faith Assembly Church</div>
+      <div class="job-info">
+        Keyboardist needed for Sunday worship.<br><br>
+        Location: Surulere<br>
+        Pay: ₦40,000 monthly<br>
+        Schedule: Sundays + rehearsal
+      </div>
+
+      <div class="tag">Keyboard</div>
+      <div class="tag">Gospel Music</div>
+      <div class="tag">Lagos</div>
+
+      <div class="job-actions">
+        <a href="job-details.html" class="btn-apply">Apply Now</a>
+        <a href="chat.html" class="btn-message">Message Employer</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="emptyState" class="empty">No job matches found.</div>
+
+</section>
+
+<script>
+const filters = document.querySelectorAll(".filter");
+const jobs = document.querySelectorAll(".job-card");
+const emptyState = document.getElementById("emptyState");
+const searchInput = document.getElementById("searchInput");
+
+function applyFilters(){
+  const active = document.querySelector(".filter.active").dataset.filter;
+  const search = searchInput.value.toLowerCase();
+  let count = 0;
+
+  jobs.forEach(job => {
+    const passFilter = active === "all" || job.dataset.type.includes(active);
+    const passSearch = job.innerText.toLowerCase().includes(search);
+
+    if(passFilter && passSearch){
+      job.style.display = "block";
+      count++;
+    } else {
+      job.style.display = "none";
+    }
+  });
+
+  emptyState.style.display = count === 0 ? "block" : "none";
+}
+
+filters.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filters.forEach(f => f.classList.remove("active"));
+    btn.classList.add("active");
+    applyFilters();
+  });
+});
+
+searchInput.addEventListener("input", applyFilters);
+</script>
+
+</body>
+</html>

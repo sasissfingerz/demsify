@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Your Location</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.15);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+    text-align:center;
+  }
+
+  .wrap{
+    margin-top:140px; /* space for navbar */
+    padding:20px;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+
+  p{
+    opacity:0.75;
+    margin-bottom:25px;
+  }
+
+  select{
+    width:70%;
+    max-width:350px;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+    outline:none;
+    font-size:15px;
+  }
+
+  .btn{
+    margin-top:35px;
+    padding:14px 28px;
+    background:var(--accent);
+    border-radius:12px;
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    display:inline-block;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => (document.getElementById("navbar").innerHTML = html));
+</script>
+
+<div class="wrap">
+
+  <h1>Your Location</h1>
+  <p>Select your region so we can show classes, jobs, and musicians near you.</p>
+
+  <select id="stateSelect">
+    <option value="">Choose State</option>
+    <option>Lagos</option>
+    <option>Abuja</option>
+    <option>Port Harcourt</option>
+    <option>Oyo</option>
+    <option>Ogun</option>
+    <option>Kaduna</option>
+    <option>Kano</option>
+    <option>Delta</option>
+    <option>Edo</option>
+  </select>
+
+  <br><br>
+
+  <a href="#" id="continueBtn" class="btn">Continue</a>
+
+</div>
+
+<script>
+document.getElementById("continueBtn").addEventListener("click", e => {
+  const state = document.getElementById("stateSelect").value;
+
+  if(!state){
+    alert("Please select your state before continuing.");
+    e.preventDefault();
+  } else {
+    window.location.href = "onboarding-suggestions.html";
+  }
+});
+</script>
+
+</body>
+</html>

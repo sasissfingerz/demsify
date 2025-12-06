@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Admin Jobs</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --danger:#ff3b3b;
+    --border:rgba(255,255,255,0.08);
+    --text-muted:rgba(255,255,255,0.75);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    color:white;
+    opacity:0.85;
+    display:block;
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+    font-size:14px;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  /* JOB CARD */
+  .job-card{
+    background:var(--card);
+    padding:18px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    margin-bottom:20px;
+    transition:0.25s;
+  }
+
+  .job-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+
+  .title{
+    font-size:18px;
+    font-weight:700;
+  }
+
+  .meta{
+    font-size:13px;
+    opacity:0.75;
+    margin:6px 0 10px;
+  }
+
+  .status{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:12px;
+    color:white;
+  }
+
+  .approved{ background:#0a5d32; }
+  .pending{ background:#665000; }
+  .flagged{ background:#7a0000; }
+
+  .btn{
+    padding:8px 14px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:800px){
+    .sidebar{display:none;}
+    .main{margin-left:0; padding:20px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="admin-users.html" class="side-link">Users</a>
+  <a href="admin-teachers.html" class="side-link">Teachers</a>
+  <a href="admin-musicians.html" class="side-link">Musicians</a>
+  <a href="admin-videos.html" class="side-link">Videos</a>
+  <a href="admin-jobs.html" class="side-link">Jobs</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-reports.html" class="side-link">Reports / Flagged</a>
+  <a href="admin-settings.html" class="side-link">Settings</a>
+</div>
+
+<!-- MAIN -->
+<section class="main">
+
+  <h1>Jobs Management</h1>
+
+  <!-- Job 1 -->
+  <div class="job-card">
+    <div class="title">Live Band Guitarist Needed</div>
+    <div class="meta">Location: Lagos • Posted by @musicstudio</div>
+    <div class="status approved">Approved</div>
+    <a href="admin-job-details.html" class="btn">Review</a>
+  </div>
+
+  <!-- Job 2 -->
+  <div class="job-card">
+    <div class="title">Choir Vocal Coach</div>
+    <div class="meta">Location: Abuja • Posted by @churchteam</div>
+    <div class="status pending">Pending Review</div>
+    <a href="admin-job-details.html" class="btn">Review</a>
+  </div>
+
+  <!-- Job 3 -->
+  <div class="job-card">
+    <div class="title">Keyboardist for Night Event</div>
+    <div class="meta">Location: Port Harcourt • Posted by @eventhub</div>
+    <div class="status flagged">Flagged</div>
+    <a href="admin-job-details.html" class="btn">Review</a>
+  </div>
+
+</section>
+
+</body>
+</html>

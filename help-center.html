@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Help Center</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:10px;
+  }
+
+  p{
+    opacity:0.75;
+    margin-bottom:25px;
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:20px;
+  }
+
+  .card{
+    background:var(--card);
+    padding:20px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.08);
+    text-decoration:none;
+    color:white;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .card:hover{
+    border-color:var(--accent);
+    transform:translateY(-5px);
+  }
+
+  .card-title{
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:8px;
+  }
+
+  .card-text{
+    opacity:0.7;
+    font-size:14px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(res => res.text())
+  .then(html => navbar.innerHTML = html);
+</script>
+
+<div class="wrap">
+
+  <h1>Help Center</h1>
+  <p>Get help, ask questions, report issues, and learn how to use Demsify.</p>
+
+  <div class="cards">
+
+    <a href="faq.html" class="card">
+      <div class="card-title">📘 FAQ</div>
+      <div class="card-text">Answers to common questions about using Demsify.</div>
+    </a>
+
+    <a href="report-issue.html" class="card">
+      <div class="card-title">🐞 Report a Problem</div>
+      <div class="card-text">Found a bug? Submit a detailed report.</div>
+    </a>
+
+    <a href="contact-support.html" class="card">
+      <div class="card-title">💬 Contact Support</div>
+      <div class="card-text">Talk to our support team if you need personal help.</div>
+    </a>
+
+    <a href="privacy-settings.html" class="card">
+      <div class="card-title">🔐 Privacy & Security</div>
+      <div class="card-text">Manage your account safety and privacy settings.</div>
+    </a>
+
+  </div>
+</div>
+
+</body>
+</html>

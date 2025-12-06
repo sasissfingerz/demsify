@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Empty State Templates</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.05);
+  }
+
+  body{
+    margin:0;
+    padding:40px;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:30px;
+  }
+
+  .empty{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:28px;
+    border-radius:14px;
+    text-align:center;
+    margin-bottom:28px;
+    transition:0.25s;
+  }
+
+  .empty:hover{
+    border-color:var(--accent);
+  }
+
+  .icon{
+    font-size:42px;
+    margin-bottom:10px;
+    opacity:0.75;
+  }
+
+  h2{
+    margin:0;
+    font-size:20px;
+    font-weight:800;
+  }
+
+  p{
+    opacity:0.7;
+    font-size:14px;
+    margin:6px 0 14px;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:10px 20px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    font-size:14px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Reusable Empty State Templates</h1>
+
+<div class="empty">
+  <div class="icon">📭</div>
+  <h2>No Messages Yet</h2>
+  <p>Start a conversation with someone new.</p>
+  <a class="btn" href="#">Find Musicians</a>
+</div>
+
+<div class="empty">
+  <div class="icon">🎬</div>
+  <h2>No Videos Found</h2>
+  <p>Upload your first performance video.</p>
+  <a class="btn" href="#">Upload Video</a>
+</div>
+
+<div class="empty">
+  <div class="icon">💼</div>
+  <h2>No Job Listings</h2>
+  <p>Employers haven’t posted new jobs yet.</p>
+  <a class="btn" href="#">Post a Job</a>
+</div>
+
+<div class="empty">
+  <div class="icon">🛒</div>
+  <h2>No Marketplace Items</h2>
+  <p>Sell musical instruments, gear, or accessories.</p>
+  <a class="btn" href="#">Post Item</a>
+</div>
+
+<div class="empty">
+  <div class="icon">👥</div>
+  <h2>No Followers Yet</h2>
+  <p>Share your profile to grow your fans.</p>
+  <a class="btn" href="#">Invite Friends</a>
+</div>
+
+<div class="empty">
+  <div class="icon">🔔</div>
+  <h2>No Notifications</h2>
+  <p>We’ll notify you when something happens.</p>
+</div>
+
+<div class="empty">
+  <div class="icon">🎓</div>
+  <h2>No Classes Yet</h2>
+  <p>No upcoming classes for now.</p>
+  <a class="btn" href="#">Explore Classes</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Chat Wallpaper</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    padding:20px;
+    max-width:950px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  h1{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:16px;
+  }
+
+  .wall{
+    height:130px;
+    border-radius:14px;
+    background-size:cover;
+    background-position:center;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:0.25s;
+  }
+
+  .wall:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+.then(r => r.text())
+.then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Choose Chat Wallpaper</h1>
+
+  <div class="grid">
+
+    <div class="wall" style="background-image:url('https://i.imgur.com/DFdC8Lp.jpeg')"></div>
+    <div class="wall" style="background-image:url('https://i.imgur.com/jpPqsB6.jpeg')"></div>
+    <div class="wall" style="background-image:url('https://i.imgur.com/lNaF69z.jpeg')"></div>
+    <div class="wall" style="background-image:url('https://i.imgur.com/vizKMBL.jpeg')"></div>
+    <div class="wall" style="background-image:url('https://i.imgur.com/8a5qGJ7.jpeg')"></div>
+
+    <div class="wall" style="background:#131c2e"></div>
+    <div class="wall" style="background:#000"></div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

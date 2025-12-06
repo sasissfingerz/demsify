@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Login History</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    max-width:1100px;
+    margin:120px auto;
+    padding:20px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:6px;
+  }
+
+  p{
+    opacity:0.75;
+    margin-bottom:20px;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+
+  th, td{
+    padding:14px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    font-size:14px;
+  }
+
+  th{
+    background:#111827;
+    font-weight:700;
+  }
+
+  tr:hover td{
+    background:#131c2e;
+  }
+
+  .btn-revoke{
+    background:#ff3b3b;
+    padding:8px 14px;
+    border-radius:8px;
+    border:none;
+    color:white;
+    font-size:13px;
+    cursor:pointer;
+    font-weight:700;
+  }
+
+  .btn-revoke:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+  }
+
+  .small{
+    font-size:12px;
+    opacity:0.75;
+    margin-top:2px;
+  }
+
+  @media(max-width:700px){
+    .wrap{margin:90px 10px;}
+    table{font-size:13px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(h=>document.getElementById("navbar").innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Login Activity</h1>
+  <p>Review sessions and revoke any device you don’t recognize.</p>
+
+  <table>
+    <tr>
+      <th>Device / Browser</th>
+      <th>Location / IP</th>
+      <th>When</th>
+      <th>Action</th>
+    </tr>
+
+    <tr>
+      <td>
+        <strong>Chrome — Windows</strong>
+        <div class="small">Host: emmanuel-laptop</div>
+      </td>
+      <td>
+        Lagos, Nigeria<br>
+        <span class="small">IP: 197.***.**.23</span>
+      </td>
+      <td>Nov 26, 2025 — 15:05</td>
+      <td><button class="btn-revoke" onclick="revoke(this)">Revoke</button></td>
+    </tr>
+
+    <tr>
+      <td>
+        <strong>Safari — iPhone</strong>
+        <div class="small">Host: Emmanuel-iPhone</div>
+      </td>
+      <td>
+        Abuja, Nigeria<br>
+        <span class="small">IP: 197.***.**.14</span>
+      </td>
+      <td>Nov 14, 2025 — 09:12</td>
+      <td><button class="btn-revoke" onclick="revoke(this)">Revoke</button></td>
+    </tr>
+
+    <tr>
+      <td>
+        <strong>Firefox — Linux</strong>
+        <div class="small">Host: office-pc</div>
+      </td>
+      <td>
+        Port Harcourt, Nigeria<br>
+        <span class="small">IP: 105.***.**.78</span>
+      </td>
+      <td>Oct 30, 2025 — 20:04</td>
+      <td><button class="btn-revoke" onclick="revoke(this)">Revoke</button></td>
+    </tr>
+  </table>
+
+  <div style="margin-top:14px; opacity:0.7; font-size:13px;">
+    Tip: Revoking ends the selected session. Contact support if you notice suspicious activity.
+  </div>
+
+</div>
+
+<script>
+function revoke(btn){
+  if(!confirm("Revoke this session?")) return;
+  btn.textContent = "Revoked";
+  btn.disabled = true;
+  alert("Session revoked (placeholder). Connect backend logic to remove session token.");
+}
+</script>
+
+</body>
+</html>

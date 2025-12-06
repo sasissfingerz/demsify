@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Admin Dashboard</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    color:white;
+    opacity:0.85;
+    display:block;
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN CONTENT */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  /* STATS GRID */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:20px;
+    margin-bottom:40px;
+  }
+
+  .stat-card{
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    border:1px solid var(--border);
+  }
+
+  .stat-num{
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+
+  .stat-label{
+    opacity:0.75;
+    font-size:14px;
+  }
+
+  /* ACTION BUTTONS */
+  .actions{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+
+  .action-btn{
+    padding:12px 20px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    display:inline-block;
+  }
+
+  .action-btn:hover{
+    opacity:0.85;
+  }
+
+  /* GRAPH BOX */
+  .graph-box{
+    background:var(--card);
+    padding:25px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    margin-bottom:30px;
+  }
+
+  .graph-title{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+
+  .graph{
+    height:180px;
+    background:#131c2e;
+    border-radius:12px;
+    opacity:0.5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  @media(max-width:800px){
+    .sidebar{
+      display:none;
+    }
+    .main{
+      margin-left:0;
+      padding:20px;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="#" class="side-link">All Users</a>
+  <a href="#" class="side-link">Teachers</a>
+  <a href="#" class="side-link">Musicians</a>
+  <a href="#" class="side-link">Videos</a>
+  <a href="#" class="side-link">Jobs</a>
+  <a href="#" class="side-link">Classes</a>
+  <a href="#" class="side-link">Marketplace</a>
+  <a href="#" class="side-link">Reports / Flagged</a>
+  <a href="#" class="side-link">Settings</a>
+</div>
+
+<!-- MAIN -->
+<section class="main">
+
+  <h1>Admin Dashboard</h1>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">2,540</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">310</div>
+      <div class="stat-label">Teachers</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">1,870</div>
+      <div class="stat-label">Musicians</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">128</div>
+      <div class="stat-label">Jobs Posted</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">54</div>
+      <div class="stat-label">Live Classes Scheduled</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">410</div>
+      <div class="stat-label">Marketplace Listings</div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="actions">
+    <a class="action-btn" href="#">Create Announcement</a>
+    <a class="action-btn" href="#">Approve Teachers</a>
+    <a class="action-btn" href="#">Review Reports</a>
+    <a class="action-btn" href="#">Manage Videos</a>
+  </div>
+
+  <!-- Graph -->
+  <div class="graph-box">
+    <div class="graph-title">Platform Activity Overview</div>
+    <div class="graph">Graph Placeholder</div>
+  </div>
+
+</section>
+
+</body>
+</html>

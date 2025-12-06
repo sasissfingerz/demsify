@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Search</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  /* FIXED NAVBAR SPACING */
+  .search-wrap{
+    margin-top:85px;   /* FIXED (was 120px) */
+    max-width:1000px;
+    padding:20px 30px;
+    margin-left:auto;
+    margin-right:auto;
+    padding-bottom:60px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:20px;
+  }
+
+  /* SEARCH BAR */
+  .search-bar{
+    background:var(--card);
+    padding:12px 16px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+
+  .search-bar input{
+    flex:1;
+    background:transparent;
+    border:none;
+    color:white;
+    outline:none;
+    font-size:15px;
+  }
+
+  /* FILTERS */
+  .filters{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    margin-bottom:30px;
+    padding-bottom:6px;
+  }
+
+  .filter-btn{
+    background:var(--input);
+    padding:10px 16px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    font-size:14px;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .filter-btn.active{
+    background:var(--accent);
+    border-color:var(--accent);
+  }
+
+  .filter-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* TITLE */
+  .section-title{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:14px;
+    margin-top:35px;
+  }
+
+  /* RESULT CARD */
+  .result-card{
+    background:var(--card);
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    transition:0.25s ease;
+  }
+
+  .result-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+  }
+
+  .thumb{
+    width:60px;
+    height:60px;
+    border-radius:10px;
+    object-fit:cover;
+  }
+
+  .res-info{
+    flex:1;
+  }
+
+  .res-title{
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .res-sub{
+    font-size:13px;
+    opacity:0.75;
+    margin-top:4px;
+  }
+
+  .res-btn{
+    padding:8px 12px;
+    border-radius:10px;
+    font-size:13px;
+    text-decoration:none;
+    font-weight:700;
+    color:white;
+    background:var(--accent);
+  }
+
+  .res-btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:700px){
+    .search-wrap{padding:20px;}
+    h1{font-size:26px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => (document.getElementById("navbar").innerHTML = html));
+</script>
+
+<section class="search-wrap">
+
+  <h1>Search</h1>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search musicians, classes, jobs, marketplace...">
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter-btn active">All</div>
+    <div class="filter-btn">Musicians</div>
+    <div class="filter-btn">Teachers</div>
+    <div class="filter-btn">Classes</div>
+    <div class="filter-btn">Jobs</div>
+    <div class="filter-btn">Marketplace</div>
+    <div class="filter-btn">Videos</div>
+  </div>
+
+  <!-- TOP RESULTS -->
+  <div class="section-title">Top Results</div>
+
+  <!-- Musician -->
+  <div class="result-card">
+    <img src="https://randomuser.me/api/portraits/men/19.jpg" class="thumb">
+    <div class="res-info">
+      <div class="res-title">Samuel Strings</div>
+      <div class="res-sub">Guitarist • Lagos</div>
+    </div>
+    <a href="profile.html" class="res-btn">View</a>
+  </div>
+
+  <!-- Teacher -->
+  <div class="result-card">
+    <img src="https://randomuser.me/api/portraits/women/27.jpg" class="thumb">
+    <div class="res-info">
+      <div class="res-title">Vocal Coach Adunni</div>
+      <div class="res-sub">Vocal Instructor</div>
+    </div>
+    <a href="profile.html" class="res-btn">View</a>
+  </div>
+
+  <!-- Class -->
+  <div class="result-card">
+    <img src="https://i.ytimg.com/vi/ktvTqknDobU/maxresdefault.jpg" class="thumb">
+    <div class="res-info">
+      <div class="res-title">Beginner Guitar Class</div>
+      <div class="res-sub">Today • 6PM</div>
+    </div>
+    <a href="classes.html" class="res-btn">Join</a>
+  </div>
+
+  <!-- Job -->
+  <div class="result-card">
+    <img src="https://i.ytimg.com/vi/mW6G3nh5iYU/maxresdefault.jpg" class="thumb">
+    <div class="res-info">
+      <div class="res-title">Live Band Guitarist</div>
+      <div class="res-sub">₦50,000 • VI Lagos</div>
+    </div>
+    <a href="job-details.html" class="res-btn">Apply</a>
+  </div>
+
+  <!-- Marketplace -->
+  <div class="result-card">
+    <img src="https://i.ytimg.com/vi/2Vv-BfVoq4g/maxresdefault.jpg" class="thumb">
+    <div class="res-info">
+      <div class="res-title">Yamaha Keyboard P-45</div>
+      <div class="res-sub">₦120,000 • Used</div>
+    </div>
+    <a href="marketplace.html" class="res-btn">View</a>
+  </div>
+
+</section>
+
+</body>
+</html>

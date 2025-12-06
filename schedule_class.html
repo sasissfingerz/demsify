@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Schedule Live Class</title>
+
+  <style>
+    body{
+      background:#0f1724;
+      color:white;
+      font-family:Inter, system-ui, Arial;
+      margin:0;
+      padding:0;
+    }
+
+    .schedule-container{
+      margin-top:120px;
+      max-width:750px;
+      margin-left:auto;
+      margin-right:auto;
+      padding:20px 30px;
+      background:#0b1120;
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:16px;
+    }
+
+    h1{
+      font-size:32px;
+      font-weight:800;
+      margin-bottom:25px;
+      text-align:center;
+    }
+
+    label{
+      display:block;
+      font-size:15px;
+      margin-bottom:6px;
+      opacity:0.8;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px 14px;
+      margin-bottom:20px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.1);
+      background:#131c2e;
+      color:white;
+      font-size:15px;
+      outline:none;
+    }
+
+    textarea{
+      height:120px;
+      resize:none;
+    }
+
+    .btn-submit{
+      width:100%;
+      padding:14px;
+      font-size:16px;
+      font-weight:600;
+      border:none;
+      border-radius:12px;
+      background:#ff6b00;
+      color:white;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .btn-submit:hover{
+      opacity:0.85;
+    }
+
+    @media(max-width:600px){
+      .schedule-container{
+        padding:20px;
+        border-radius:12px;
+      }
+      h1{
+        font-size:26px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR INCLUDE -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<div class="schedule-container">
+  <h1>Schedule Live Class</h1>
+
+  <!-- CLASS TITLE -->
+  <label>Class Topic</label>
+  <input type="text" placeholder="e.g., Fingerstyle Guitar Basics">
+
+  <!-- DESCRIPTION -->
+  <label>Description</label>
+  <textarea placeholder="What will students learn in this class?"></textarea>
+
+  <!-- DATE -->
+  <label>Class Date</label>
+  <input type="date">
+
+  <!-- TIME -->
+  <label>Class Time</label>
+  <input type="time">
+
+  <!-- DURATION -->
+  <label>Duration (minutes)</label>
+  <select>
+    <option>30</option>
+    <option>45</option>
+    <option>60</option>
+    <option>90</option>
+  </select>
+
+  <!-- CATEGORY -->
+  <label>Category</label>
+  <select>
+    <option>Guitar</option>
+    <option>Vocals</option>
+    <option>Piano</option>
+    <option>Drums</option>
+    <option>Music Theory</option>
+    <option>Production</option>
+  </select>
+
+  <!-- DIFFICULTY -->
+  <label>Level</label>
+  <select>
+    <option>Beginner</option>
+    <option>Intermediate</option>
+    <option>Advanced</option>
+  </select>
+
+  <!-- SUBMIT -->
+  <button class="btn-submit">Publish Class</button>
+
+</div>
+
+</body>
+</html>

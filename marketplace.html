@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Marketplace</title>
+
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1120;
+      --accent: #ff6b00;
+      --border: rgba(255,255,255,0.06);
+    }
+
+    body {
+      background: var(--bg);
+      color: white;
+      font-family: Inter, system-ui, Arial;
+      margin: 0;
+      padding: 0;
+    }
+
+    .marketplace {
+      padding: 20px 40px;
+      max-width: 1400px;
+      margin: 120px auto 40px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .post-btn {
+      background: var(--accent);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.25s;
+    }
+
+    .post-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* GRID */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+      display: block;
+    }
+
+    .item-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .item-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #111;
+    }
+
+    .item-body {
+      padding: 16px;
+    }
+
+    .item-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .item-price {
+      font-size: 17px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .item-info {
+      font-size: 14px;
+      opacity: 0.75;
+      margin-bottom: 14px;
+    }
+
+    .chat-btn {
+      display: inline-block;
+      padding: 10px 16px;
+      background: var(--accent);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
+      transition: 0.25s;
+    }
+
+    .chat-btn:hover {
+      opacity: 0.85;
+    }
+
+    @media(max-width:700px) {
+      .marketplace { padding: 20px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("navbar").innerHTML = html;
+    })
+    .catch(err => console.error("Navbar load error:", err));
+</script>
+
+<section class="marketplace">
+
+  <div class="top-row">
+    <h1>Marketplace</h1>
+    <a href="marketplace-add.html" class="post-btn">Post Item</a>
+  </div>
+
+  <div class="item-grid">
+
+    <!-- ITEM 1 -->
+    <a href="marketplace-item.html" class="item-card">
+      <img src="https://images.pexels.com/photos/164935/pexels-photo-164935.jpeg" class="item-img" />
+      <div class="item-body">
+        <div class="item-title">Acoustic Guitar</div>
+        <div class="item-price">₦45,000</div>
+        <div class="item-info">Ikorodu, Lagos • Fairly Used</div>
+        <div class="chat-btn">Chat Seller</div>
+      </div>
+    </a>
+
+    <!-- ITEM 2 -->
+    <a href="marketplace-item.html" class="item-card">
+      <img src="https://images.pexels.com/photos/3246/black-and-white-music-white-sound.jpg" class="item-img" />
+      <div class="item-body">
+        <div class="item-title">DJ Headphones</div>
+        <div class="item-price">₦15,500</div>
+        <div class="item-info">Yaba, Lagos • New</div>
+        <div class="chat-btn">Chat Seller</div>
+      </div>
+    </a>
+
+    <!-- ITEM 3 -->
+    <a href="marketplace-item.html" class="item-card">
+      <img src="https://images.pexels.com/photos/164946/pexels-photo-164946.jpeg" class="item-img" />
+      <div class="item-body">
+        <div class="item-title">M-Audio Keyboard</div>
+        <div class="item-price">₦120,000</div>
+        <div class="item-info">Surulere, Lagos • Used</div>
+        <div class="chat-btn">Chat Seller</div>
+      </div>
+    </a>
+
+    <!-- ITEM 4 -->
+    <a href="marketplace-item.html" class="item-card">
+      <img src="https://images.pexels.com/photos/995301/pexels-photo-995301.jpeg" class="item-img" />
+      <div class="item-body">
+        <div class="item-title">Studio Microphone</div>
+        <div class="item-price">₦85,000</div>
+        <div class="item-info">Ajah, Lagos • New</div>
+        <div class="chat-btn">Chat Seller</div>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+</body>
+</html>

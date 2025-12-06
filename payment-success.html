@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Payment Successful</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --accent:#ff6b00;
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+    text-align:center;
+    animation:fadeIn .6s ease;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(12px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .wrap{
+    margin-top:150px;
+    padding:20px;
+  }
+
+  h1{
+    font-size:34px;
+    color:var(--accent);
+    font-weight:900;
+    margin-bottom:10px;
+  }
+
+  p{
+    opacity:0.75;
+    font-size:15px;
+    max-width:420px;
+    margin:auto;
+  }
+
+  .btn{
+    margin-top:40px;
+    padding:14px 30px;
+    background:var(--accent);
+    color:white;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+    display:inline-block;
+    transition:0.25s;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:700px){
+    h1{font-size:28px;}
+    .wrap{margin-top:120px;}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <h1>Payment Successful ✔</h1>
+  <p>Your purchase was completed successfully. Thank you for supporting a creator!</p>
+
+  <a href="index.html" class="btn">Go Home</a>
+
+</div>
+
+</body>
+</html>

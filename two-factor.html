@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Two-Factor Authentication</title>
+<style>
+  :root{--bg:#0f1724;--card:#0b1120;--accent:#ff6b00;}
+  body{margin:0;background:var(--bg);color:white;font-family:Inter,system-ui,Arial;}
+  .wrap{max-width:900px;margin:120px auto;padding:20px;}
+  h1{font-size:28px;margin-bottom:8px;}
+  p{opacity:0.78;margin-bottom:18px;}
+  .grid{display:flex;gap:18px;flex-wrap:wrap;}
+  .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);flex:1;min-width:260px;}
+  .btn{padding:10px 14px;border-radius:10px;background:var(--accent);color:white;border:none;cursor:pointer;font-weight:700;}
+  .muted{opacity:0.8;font-size:13px;margin-top:8px;}
+  .qr{width:160px;height:160px;border-radius:8px;background:linear-gradient(90deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-weight:700;}
+  input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:#131c2e;color:white;margin-top:10px;outline:none;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html").then(r=>r.text()).then(h=>document.getElementById("navbar").innerHTML=h);
+</script>
+
+<div class="wrap">
+  <h1>Two-Factor Authentication (2FA)</h1>
+  <p>Add an extra layer of security. Use an authenticator app or SMS codes.</p>
+
+  <div class="grid">
+    <!-- Authenticator app -->
+    <div class="card">
+      <strong>Use Authenticator App</strong>
+      <div style="margin-top:12px;">
+        <div class="qr">QR CODE</div>
+        <div class="muted">Scan this QR with Google Authenticator or Authy.</div>
+        <div style="margin-top:12px;">
+          <div class="muted">Or use this code:</div>
+          <div style="font-weight:700;margin-top:6px">ABCD-EFGH-1234</div>
+        </div>
+
+        <label style="display:block;margin-top:12px;font-size:13px;opacity:0.85;">Enter 6-digit code</label>
+        <input id="otp" placeholder="123456" maxlength="6">
+        <div style="margin-top:12px;">
+          <button class="btn" onclick="enableAuth()">Enable Authenticator</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMS code -->
+    <div class="card">
+      <strong>Use SMS Verification</strong>
+      <div class="muted" style="margin-top:10px;">Receive one-time codes by SMS.</div>
+
+      <label style="display:block;margin-top:12px;font-size:13px;opacity:0.85;">Phone number</label>
+      <input id="phone" placeholder="+234 901 234 5678">
+
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="sendSms()">Send SMS Code</button>
+      </div>
+
+      <label style="display:block;margin-top:12px;font-size:13px;opacity:0.85;">Enter SMS code</label>
+      <input id="smscode" placeholder="123456" maxlength="6">
+
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="verifySms()">Verify SMS</button>
+      </div>
+
+      <div class="muted" style="margin-top:12px;">You can disable 2FA anytime from this page.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;color:rgba(255,255,255,0.75);font-size:13px;">
+    Note: These are UI placeholders — connect the enable/verify actions to your backend/auth provider.
+  </div>
+</div>
+
+<script>
+function enableAuth(){
+  const code = document.getElementById('otp').value.trim();
+  if(code.length!==6){ alert('Enter a 6-digit code from your authenticator app.'); return; }
+  alert('Authenticator enabled (placeholder). Hook this to your server to verify the code.');
+}
+function sendSms(){
+  const p = document.getElementById('phone').value.trim();
+  if(!p){ alert('Enter phone number to receive SMS.'); return; }
+  alert('SMS code sent (placeholder). Integrate with SMS provider.');
+}
+function verifySms(){
+  const s = document.getElementById('smscode').value.trim();
+  if(s.length!==6){ alert('Enter the SMS code you received.'); return; }
+  alert('SMS verified (placeholder). Connect to backend to persist 2FA.');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Chat Settings</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    padding:22px;
+    max-width:800px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  h1{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  .set-card{
+    background:var(--card);
+    padding:18px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    margin-bottom:14px;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .set-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-3px);
+  }
+
+  .title{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .sub{
+    font-size:13px;
+    opacity:0.75;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+.then(r => r.text())
+.then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Chat Settings</h1>
+
+  <div class="set-card" onclick="location.href='chat-wallpaper.html'">
+    <div class="title">Chat Wallpaper</div>
+    <div class="sub">Choose your chat background</div>
+  </div>
+
+  <div class="set-card" onclick="location.href='chat-blocked.html'">
+    <div class="title">Blocked Users</div>
+    <div class="sub">Manage who you blocked</div>
+  </div>
+
+  <div class="set-card" onclick="location.href='chat-mute.html'">
+    <div class="title">Mute Conversations</div>
+    <div class="sub">Turn off notifications for selected chats</div>
+  </div>
+
+  <div class="set-card" onclick="location.href='chat-clear.html'">
+    <div class="title">Clear Chat History</div>
+    <div class="sub">Delete messages for this chat</div>
+  </div>
+
+</div>
+
+</body>
+</html>

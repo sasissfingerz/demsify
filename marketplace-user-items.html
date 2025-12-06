@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — My Listings</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:120px;
+    max-width:1200px;
+    padding:20px 30px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  /* GRID */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+    gap:22px;
+  }
+
+  /* CARD */
+  .item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px;
+    transition:0.25s;
+  }
+
+  .item:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+  }
+
+  .img{
+    width:100%;
+    height:160px;
+    border-radius:12px;
+    object-fit:cover;
+    margin-bottom:10px;
+  }
+
+  .title{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .price{
+    color:var(--accent);
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:10px;
+  }
+
+  /* BUTTONS */
+  .btn, .btn-outline{
+    display:inline-block;
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+    margin-right:6px;
+  }
+
+  .btn{
+    background:var(--accent);
+    color:white;
+  }
+
+  .btn:hover{opacity:0.85;}
+
+  .btn-outline{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.3);
+    color:white;
+  }
+
+  .btn-outline:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  @media(max-width:700px){
+    .wrap{padding:20px;}
+    h1{font-size:26px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="wrap">
+  <h1>My Listings</h1>
+
+  <div class="grid">
+
+    <!-- ITEM 1 -->
+    <div class="item">
+      <img src="https://images.pexels.com/photos/164935/pexels-photo-164935.jpeg" class="img">
+      <div class="title">Acoustic Guitar</div>
+      <div class="price">₦45,000</div>
+
+      <a href="marketplace-item.html" class="btn">View</a>
+      <a href="marketplace-edit.html" class="btn-outline">Edit</a>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="item">
+      <img src="https://images.pexels.com/photos/3246/black-and-white-music-white-sound.jpg" class="img">
+      <div class="title">DJ Headphones</div>
+      <div class="price">₦15,500</div>
+
+      <a href="marketplace-item.html" class="btn">View</a>
+      <a href="marketplace-edit.html" class="btn-outline">Edit</a>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

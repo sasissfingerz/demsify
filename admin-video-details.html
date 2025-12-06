@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Video Moderation</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    color:white;
+    opacity:0.85;
+    display:block;
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:20px;
+  }
+
+  .video-box{
+    background:#111a2f;
+    border:1px solid var(--border);
+    border-radius:16px;
+    height:300px;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:rgba(255,255,255,0.5);
+    font-size:18px;
+  }
+
+  .details-card{
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    border:1px solid var(--border);
+  }
+
+  .label{
+    opacity:0.7;
+    font-size:13px;
+    margin-top:12px;
+  }
+
+  .value{
+    font-size:17px;
+    font-weight:700;
+    margin-top:3px;
+  }
+
+  .actions{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+  }
+
+  .btn{
+    padding:10px 18px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  .danger{
+    background:#ff3b3b;
+  }
+
+  @media(max-width:800px){
+    .sidebar{display:none;}
+    .main{margin-left:0;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="admin-users.html" class="side-link">Users</a>
+  <a href="admin-videos.html" class="side-link">Videos</a>
+  <a href="admin-jobs.html" class="side-link">Jobs</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-reports.html" class="side-link">Reports</a>
+</div>
+
+<!-- MAIN -->
+<section class="main">
+
+  <h1>Video Moderation</h1>
+
+  <div class="video-box">
+    🎬 Video Playback Placeholder
+  </div>
+
+  <div class="details-card">
+
+    <div class="label">Title</div>
+    <div class="value">Fingerstyle Cover – Perfect</div>
+
+    <div class="label">Uploader</div>
+    <div class="value">@samuelstrings</div>
+
+    <div class="label">Status</div>
+    <div class="value">Pending Review</div>
+
+    <div class="actions">
+      <a href="#" class="btn">Approve</a>
+      <a href="#" class="btn danger">Reject</a>
+      <a href="#" class="btn danger">Delete Video</a>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

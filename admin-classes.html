@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Admin Classes</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:240px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0; top:0;
+    padding:25px 20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:28px;
+  }
+
+  .side-link{
+    display:block;
+    padding:12px 0;
+    font-size:15px;
+    opacity:0.85;
+    color:white;
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    margin-bottom:8px;
+    transition:0.2s;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN */
+  .main{
+  	margin-left:240px;
+  	width:100%;
+  	padding:35px 30px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  /* Class list */
+  .class-card{
+    background:var(--card);
+    padding:18px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    margin-bottom:18px;
+    transition:0.25s;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .class-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+
+  .info{
+    flex:1;
+  }
+
+  .title{
+    font-size:17px;
+    font-weight:700;
+  }
+
+  .meta{
+    font-size:14px;
+    opacity:0.75;
+    margin-top:4px;
+  }
+
+  .btn{
+    padding:10px 16px;
+    background:var(--accent);
+    font-weight:700;
+    font-size:14px;
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:0.25s;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:850px){
+    .sidebar{display:none;}
+    .main{margin-left:0; padding:20px;}
+    .class-card{flex-direction:column; align-items:flex-start;}
+    .btn{margin-top:12px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-teachers.html" class="side-link">Teachers</a>
+  <a href="admin-students.html" class="side-link">Students</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-finance.html" class="side-link">Finance</a>
+  <a href="admin-settings.html" class="side-link">Settings</a>
+</div>
+
+<!-- MAIN -->
+<section class="main">
+
+  <h1>Classes — Pending Review</h1>
+
+  <!-- CLASS 1 -->
+  <div class="class-card">
+    <div class="info">
+      <div class="title">Beginner Guitar Chords</div>
+      <div class="meta">Teacher: Samuel Strings • Today 6PM</div>
+    </div>
+    <a href="admin-class-details.html" class="btn">Review</a>
+  </div>
+
+  <!-- CLASS 2 -->
+  <div class="class-card">
+    <div class="info">
+      <div class="title">Vocal Warm-up Training</div>
+      <div class="meta">Teacher: Coach Adunni • Tomorrow 5PM</div>
+    </div>
+    <a href="admin-class-details.html" class="btn">Review</a>
+  </div>
+
+  <!-- CLASS 3 -->
+  <div class="class-card">
+    <div class="info">
+      <div class="title">Piano Beginner Class</div>
+      <div class="meta">Teacher: Mr Piano • Saturday 9AM</div>
+    </div>
+    <a href="admin-class-details.html" class="btn">Review</a>
+  </div>
+
+</section>
+
+</body>
+</html>

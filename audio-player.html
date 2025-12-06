@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Audio Lesson</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .audio-wrap{
+    margin-top:120px;
+    max-width:650px;
+    padding:20px 28px;
+    margin:auto;
+  }
+
+  .title{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:8px;
+  }
+
+  .sub{
+    opacity:0.75;
+    margin-bottom:25px;
+  }
+
+  .audio-card{
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    border:1px solid var(--border);
+  }
+
+  .cover{
+    width:100%;
+    height:260px;
+    border-radius:14px;
+    object-fit:cover;
+    margin-bottom:18px;
+  }
+
+  audio{
+    width:100%;
+    margin:10px 0;
+  }
+
+  .controls{
+    margin-top:12px;
+    display:flex;
+    justify-content:center;
+    gap:18px;
+  }
+
+  .ctrl-btn{
+    background:#131c2e;
+    border-radius:10px;
+    border:1px solid var(--border);
+    padding:10px 18px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.25s;
+    color:white;
+  }
+
+  .ctrl-btn:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+  }
+
+  .download-btn{
+    display:block;
+    text-align:center;
+    padding:14px;
+    background:var(--accent);
+    border-radius:12px;
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    margin-top:22px;
+  }
+
+  .download-btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:700px){
+    .audio-wrap{padding:18px;}
+    .title{font-size:24px;}
+    .cover{height:200px;}
+  }
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<section class="audio-wrap">
+
+  <div class="title">Vocal Warm-Up: Breathing Fundamentals</div>
+  <div class="sub">Teacher: Coach Adunni • 12 minutes</div>
+
+  <div class="audio-card">
+
+    <img src="https://i.ytimg.com/vi/ktvTqknDobU/maxresdefault.jpg" class="cover">
+
+    <audio controls>
+      <source src="lesson-audio.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+
+    <div class="controls">
+      <button class="ctrl-btn">⏮ Prev</button>
+      <button class="ctrl-btn">⏯ Play / Pause</button>
+      <button class="ctrl-btn">⏭ Next</button>
+    </div>
+
+    <a href="lesson-audio.mp3" class="download-btn">Download Audio</a>
+
+  </div>
+
+</section>
+
+</body>
+</html>

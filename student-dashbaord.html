@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Student Dashboard</title>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1120;
+      --accent:#ff6b00;
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:white;
+      font-family:Inter, system-ui, Arial;
+    }
+
+    .dash{
+      margin-top:120px;
+      padding:20px 30px;
+      max-width:1200px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    h1{
+      font-size:30px;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .sub{
+      opacity:0.75;
+      margin-bottom:25px;
+    }
+
+    /* TOP SHORTCUTS */
+    .shortcuts{
+      display:flex;
+      gap:20px;
+      overflow-x:auto;
+      margin-bottom:30px;
+    }
+
+    .shortcut-box{
+      min-width:200px;
+      background:var(--card);
+      padding:16px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      transition:0.25s;
+      cursor:pointer;
+    }
+
+    .shortcut-box:hover{
+      border-color:var(--accent);
+      transform:translateY(-4px);
+    }
+
+    .shortcut-title{
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .shortcut-desc{
+      opacity:0.75;
+      font-size:13px;
+      margin-top:4px;
+    }
+
+    /* SECTION TITLES */
+    .section-title{
+      font-size:20px;
+      font-weight:700;
+      margin-top:30px;
+      margin-bottom:14px;
+    }
+
+    /* COURSE GRID */
+    .course-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+      gap:20px;
+    }
+
+    .course-card{
+      background:var(--card);
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06);
+      transition:0.25s;
+    }
+
+    .course-card:hover{
+      transform:translateY(-5px);
+      border-color:var(--accent);
+    }
+
+    .course-thumb{
+      width:100%;
+      height:150px;
+      object-fit:cover;
+    }
+
+    .course-body{
+      padding:14px;
+    }
+
+    .course-title{
+      font-size:16px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+
+    .course-teacher{
+      opacity:0.7;
+      font-size:13px;
+    }
+
+    .course-progress{
+      margin-top:10px;
+      height:8px;
+      background:#131c2e;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .course-progress div{
+      height:100%;
+      background:var(--accent);
+      width:65%;
+    }
+
+    /* UPCOMING CLASSES LIST */
+    .class-list{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .class-card{
+      background:var(--card);
+      padding:16px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      transition:0.25s;
+    }
+
+    .class-card:hover{
+      border-color:var(--accent);
+    }
+
+    .class-name{
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .class-meta{
+      opacity:0.75;
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    .class-btn{
+      margin-top:12px;
+      display:inline-block;
+      background:var(--accent);
+      padding:10px 16px;
+      border-radius:10px;
+      color:white;
+      font-weight:700;
+      text-decoration:none;
+      font-size:14px;
+    }
+
+    /* RECOMMENDED TEACHERS */
+    .teacher-grid{
+      display:flex;
+      gap:20px;
+      overflow-x:auto;
+      padding-bottom:10px;
+    }
+
+    .teacher-card{
+      min-width:220px;
+      background:var(--card);
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      transition:0.25s;
+    }
+
+    .teacher-card:hover{
+      border-color:var(--accent);
+      transform:translateY(-4px);
+    }
+
+    .teacher-card img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      border-radius:10px;
+    }
+
+    .teacher-name{
+      margin-top:8px;
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .teacher-skill{
+      opacity:0.75;
+      font-size:13px;
+    }
+
+    .teacher-btn{
+      margin-top:10px;
+      display:inline-block;
+      background:var(--accent);
+      padding:8px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      color:white;
+      font-weight:700;
+      font-size:13px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+
+<section class="dash">
+
+  <h1>Student Dashboard</h1>
+  <div class="sub">Continue your learning journey on Demsify.</div>
+
+  <!-- SHORTCUTS -->
+  <div class="shortcuts">
+    <div class="shortcut-box">
+      <div class="shortcut-title">Continue Learning</div>
+      <div class="shortcut-desc">Jump back into your last lesson.</div>
+    </div>
+
+    <div class="shortcut-box">
+      <div class="shortcut-title">Upcoming Classes</div>
+      <div class="shortcut-desc">See your next live sessions.</div>
+    </div>
+
+    <div class="shortcut-box">
+      <div class="shortcut-title">My Teachers</div>
+      <div class="shortcut-desc">View teachers you're following.</div>
+    </div>
+
+    <div class="shortcut-box">
+      <div class="shortcut-title">Saved Materials</div>
+      <div class="shortcut-desc">Access your bookmarked PDFs.</div>
+    </div>
+  </div>
+
+
+  <!-- ENROLLED COURSES -->
+  <div class="section-title">Your Lessons</div>
+  <div class="course-grid">
+
+    <div class="course-card">
+      <img src="https://i.ytimg.com/vi/ktvTqknDobU/maxresdefault.jpg" class="course-thumb">
+      <div class="course-body">
+        <div class="course-title">Beginner Guitar Fundamentals</div>
+        <div class="course-teacher">By Mr. Collins</div>
+        <div class="course-progress"><div></div></div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <img src="https://i.ytimg.com/vi/8UVNT4wvIGY/maxresdefault.jpg" class="course-thumb">
+      <div class="course-body">
+        <div class="course-title">Vocal Control & Breathing</div>
+        <div class="course-teacher">With Coach Adunni</div>
+        <div class="course-progress"><div style="width:40%;"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- UPCOMING CLASSES -->
+  <div class="section-title">Upcoming Live Classes</div>
+  <div class="class-list">
+
+    <div class="class-card">
+      <div class="class-name">Guitar Warm-up Techniques</div>
+      <div class="class-meta">Today • 6:00 PM • With Mr. Collins</div>
+      <a href="classes.html" class="class-btn">Join Class</a>
+    </div>
+
+    <div class="class-card">
+      <div class="class-name">Beginner Vocal Training</div>
+      <div class="class-meta">Tomorrow • 4:00 PM • With Coach Adunni</div>
+      <a href="classes.html" class="class-btn">Join Class</a>
+    </div>
+
+  </div>
+
+
+  <!-- RECOMMENDED TEACHERS -->
+  <div class="section-title">Recommended Teachers</div>
+
+  <div class="teacher-grid">
+
+    <div class="teacher-card">
+      <img src="https://randomuser.me/api/portraits/men/41.jpg">
+      <div class="teacher-name">Mr. Joseph</div>
+      <div class="teacher-skill">Piano Instructor</div>
+      <a href="profile.html" class="teacher-btn">View Profile</a>
+    </div>
+
+    <div class="teacher-card">
+      <img src="https://randomuser.me/api/portraits/women/57.jpg">
+      <div class="teacher-name">Mrs. Bisi</div>
+      <div class="teacher-skill">Choir Coach</div>
+      <a href="profile.html" class="teacher-btn">View Profile</a>
+    </div>
+
+  </div>
+
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Security & Privacy</title>
+<style>
+  :root{--bg:#0f1724;--card:#0b1120;--accent:#ff6b00;--muted:rgba(255,255,255,0.7);}
+  body{margin:0;background:var(--bg);color:white;font-family:Inter,system-ui,Arial;}
+  .wrap{max-width:900px;margin:120px auto;padding:20px;}
+  h1{font-size:28px;margin-bottom:6px;}
+  p{opacity:0.75;margin-bottom:18px;}
+  .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);margin-bottom:18px;}
+  label{display:block;font-size:13px;opacity:0.8;margin-bottom:6px;}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:#131c2e;color:white;margin-bottom:12px;outline:none;}
+  .btn{padding:12px 18px;border-radius:10px;background:var(--accent);color:white;font-weight:700;text-decoration:none;display:inline-block;border:none;cursor:pointer;}
+  .small{font-size:13px;opacity:.8}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .col{flex:1;min-width:180px;}
+  .link{color:var(--accent);text-decoration:none;font-weight:700;}
+  @media(max-width:700px){ .wrap{margin:90px 14px;} }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html").then(r=>r.text()).then(h=>document.getElementById("navbar").innerHTML=h);
+</script>
+
+<div class="wrap">
+  <h1>Security & Privacy</h1>
+  <p>Control your account safety: change password, enable two-factor authentication, and review login activity.</p>
+
+  <!-- Change password -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>Change Password</strong>
+      <span class="small">Last changed: 3 months ago</span>
+    </div>
+
+    <label>Current password</label>
+    <input type="password" placeholder="Enter current password" id="curpass">
+
+    <label>New password</label>
+    <input type="password" placeholder="New password (min 8 characters)" id="newpass">
+
+    <label>Confirm new password</label>
+    <input type="password" placeholder="Confirm new password" id="confpass">
+
+    <div style="margin-top:8px;">
+      <button class="btn" onclick="changePassword()">Update password</button>
+      <span style="margin-left:12px;color:var(--muted);font-size:13px;">We recommend using a unique password.</span>
+    </div>
+  </div>
+
+  <!-- Two-factor quick -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>Two-Factor Authentication (2FA)</strong>
+      <span class="small">Protect your account with an extra step</span>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <p class="small" style="margin-bottom:8px;">We support authenticator apps (Google Authenticator, Authy) and SMS codes.</p>
+        <a href="two-factor.html" class="btn" style="display:inline-block">Manage 2FA</a>
+      </div>
+
+      <div style="min-width:180px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;">
+        <div class="small" style="opacity:0.8">2FA status</div>
+        <div id="twofaStatus" style="margin-top:6px;font-weight:800;color:#ff6b00">Disabled</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login history quick link -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>Recent Login Activity</strong>
+      <a href="login-history.html" class="link">View all</a>
+    </div>
+    <div class="small" style="opacity:.85">Your last successful logins: <br>
+      • Nov 25 — Lagos — Chrome on Windows<br>
+      • Nov 14 — Abuja — Safari on iPhone
+    </div>
+  </div>
+
+  <div style="color:var(--muted);font-size:13px;">If you suspect unauthorized activity, immediately change your password and contact support.</div>
+</div>
+
+<script>
+function changePassword(){
+  // placeholder: wire to backend
+  const cur = document.getElementById('curpass').value;
+  const n = document.getElementById('newpass').value;
+  const c = document.getElementById('confpass').value;
+  if(!cur || !n || !c){ alert('Please fill all fields.'); return; }
+  if(n.length < 8){ alert('Password must be at least 8 characters.'); return; }
+  if(n !== c){ alert('New password and confirmation do not match.'); return; }
+  alert('Password update request submitted (placeholder). Connect this to your backend.');
+}
+</script>
+
+</body>
+</html>

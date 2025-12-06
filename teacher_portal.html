@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Teacher Portal</title>
+
+  <style>
+    body{
+      background:#0f1724;
+      color:white;
+      font-family:Inter, system-ui, Arial;
+      margin:0;
+      padding:0;
+    }
+
+    .portal{
+      margin-top:120px;
+      padding:20px 40px;
+      max-width:1300px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    /* Header */
+    .teacher-header{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      margin-bottom:40px;
+    }
+
+    .teacher-header img{
+      width:80px;
+      height:80px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.1);
+    }
+
+    .teacher-name{
+      font-size:28px;
+      font-weight:800;
+    }
+
+    .teacher-role{
+      opacity:0.7;
+      margin-top:4px;
+    }
+
+    /* Stats Section */
+    .stats{
+      display:flex;
+      gap:20px;
+      margin-bottom:40px;
+      flex-wrap:wrap;
+    }
+
+    .stat-box{
+      flex:1;
+      min-width:200px;
+      background:#0b1120;
+      border:1px solid rgba(255,255,255,0.05);
+      padding:20px;
+      border-radius:14px;
+      text-align:center;
+    }
+
+    .stat-number{
+      font-size:26px;
+      font-weight:800;
+      color:#ff6b00;
+    }
+
+    .stat-label{
+      opacity:0.7;
+      margin-top:5px;
+      font-size:15px;
+    }
+
+    /* Action Buttons */
+    .actions{
+      margin-bottom:40px;
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .action-btn{
+      background:#ff6b00;
+      padding:14px 26px;
+      border-radius:12px;
+      text-decoration:none;
+      color:white;
+      font-weight:600;
+      font-size:16px;
+    }
+
+    .action-btn:hover{
+      opacity:0.85;
+    }
+
+    /* Lessons list */
+    .lessons h2{
+      font-size:26px;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+
+    .lesson-item{
+      background:#0b1120;
+      border:1px solid rgba(255,255,255,0.05);
+      padding:20px;
+      border-radius:14px;
+      margin-bottom:18px;
+    }
+
+    .lesson-title{
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .lesson-meta{
+      opacity:0.7;
+      margin-top:6px;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR INCLUDE -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="portal">
+
+  <!-- Teacher Header -->
+  <div class="teacher-header">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg">
+    <div>
+      <div class="teacher-name">Mr. Johnson</div>
+      <div class="teacher-role">Guitar Teacher • 82 Students</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-number">82</div>
+      <div class="stat-label">Students</div>
+    </div>
+
+    <div class="stat-box">
+      <div class="stat-number">14</div>
+      <div class="stat-label">Classes Hosted</div>
+    </div>
+
+    <div class="stat-box">
+      <div class="stat-number">4,930</div>
+      <div class="stat-label">Total Views</div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <a href="#" class="action-btn">Upload New Lesson</a>
+    <a href="#" class="action-btn">Schedule Live Class</a>
+  </div>
+
+  <!-- Lessons -->
+  <div class="lessons">
+    <h2>Your Uploaded Lessons</h2>
+
+    <div class="lesson-item">
+      <div class="lesson-title">Beginner Guitar Chords</div>
+      <div class="lesson-meta">Posted Jan 20, 2025 • 230 views</div>
+    </div>
+
+    <div class="lesson-item">
+      <div class="lesson-title">Fingerstyle Pattern Basics</div>
+      <div class="lesson-meta">Posted Jan 12, 2025 • 321 views</div>
+    </div>
+
+    <div class="lesson-item">
+      <div class="lesson-title">Strumming Groove Techniques</div>
+      <div class="lesson-meta">Posted Jan 5, 2025 • 410 views</div>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

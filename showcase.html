@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Showcase</title>
+
+  <style>
+    body{
+      background:#0f1724;
+      color:white;
+      font-family:Inter, system-ui, Arial;
+      margin:0;
+      padding:0;
+    }
+
+    /* Showcase Container */
+    .showcase{
+      margin-top:85px;   /* FIXED (was 120px) */
+      padding:20px 40px;
+      max-width:1400px;
+      margin-left:auto;
+      margin-right:auto;
+      padding-bottom:50px; /* adds clean bottom space */
+    }
+
+    .showcase h1{
+      font-size:36px;
+      font-weight:800;
+      margin-bottom:30px;
+    }
+
+    /* Grid layout */
+    .video-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+      gap:28px;
+    }
+
+    /* Video card */
+    .video-card{
+      background:#0b1220;
+      border-radius:16px;
+      overflow:hidden;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.05);
+      transition:0.25s;
+      position:relative;
+    }
+
+    .video-card:hover{
+      transform:translateY(-6px);
+      border-color:#ff6b00;
+    }
+
+    /* Thumbnail */
+    .thumb{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      display:block;
+    }
+
+    /* Play overlay */
+    .play-overlay{
+      position:absolute;
+      top:50%; left:50%;
+      transform:translate(-50%, -50%);
+      font-size:44px;
+      opacity:0.85;
+      display:none;
+      pointer-events:none;
+    }
+
+    .video-card:hover .play-overlay{
+      display:block;
+    }
+
+    /* Info */
+    .video-info{
+      padding:16px;
+    }
+
+    .video-title{
+      font-size:16px;
+      font-weight:600;
+      margin:0 0 8px 0;
+    }
+
+    .video-user{
+      font-size:14px;
+      opacity:0.7;
+      margin-bottom:10px;
+    }
+
+    /* Actions */
+    .video-actions{
+      display:flex;
+      gap:18px;
+      font-size:14px;
+      opacity:0.85;
+    }
+
+    @media(max-width:700px){
+      .showcase{
+        padding:20px;
+      }
+      .showcase h1{
+        font-size:28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR INCLUDE -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<!-- Showcase Section -->
+<section class="showcase">
+  <h1>Showcase</h1>
+
+  <div class="video-grid">
+
+    <!-- DEMO VIDEO CARD 1 -->
+    <div class="video-card">
+      <img class="thumb" src="https://i.ytimg.com/vi/2Vv-BfVoq4g/maxresdefault.jpg" alt="Video">
+      <div class="play-overlay">▶</div>
+      <div class="video-info">
+        <p class="video-title">Smooth Guitar Solo</p>
+        <p class="video-user">@johnstrings</p>
+        <div class="video-actions">
+          <span>❤️ 128</span>
+          <span>💬 23</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO VIDEO CARD 2 -->
+    <div class="video-card">
+      <img class="thumb" src="https://i.ytimg.com/vi/ktvTqknDobU/maxresdefault.jpg" alt="Video">
+      <div class="play-overlay">▶</div>
+      <div class="video-info">
+        <p class="video-title">Vocal Warm-up Clip</p>
+        <p class="video-user">@divasings</p>
+        <div class="video-actions">
+          <span>❤️ 89</span>
+          <span>💬 10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO VIDEO CARD 3 -->
+    <div class="video-card">
+      <img class="thumb" src="https://i.ytimg.com/vi/IcrbM1l_BoI/maxresdefault.jpg" alt="Video">
+      <div class="play-overlay">▶</div>
+      <div class="video-info">
+        <p class="video-title">Drum Session</p>
+        <p class="video-user">@beatlord</p>
+        <div class="video-actions">
+          <span>❤️ 156</span>
+          <span>💬 31</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

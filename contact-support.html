@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Contact Support</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --input:#131c2e;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:10px;
+  }
+
+  p{
+    opacity:0.75;
+    margin-bottom:25px;
+  }
+
+  label{
+    font-size:14px;
+    opacity:0.8;
+    margin-bottom:6px;
+    display:block;
+  }
+
+  input, textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    background:var(--input);
+    border:1px solid var(--border);
+    color:white;
+    outline:none;
+    margin-bottom:16px;
+    font-size:14px;
+  }
+
+  textarea{
+    height:130px;
+    resize:none;
+  }
+
+  .btn{
+    padding:14px 22px;
+    background:var(--accent);
+    border-radius:10px;
+    border:none;
+    font-weight:700;
+    cursor:pointer;
+    color:white;
+    width:100%;
+    font-size:15px;
+    margin-top:10px;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(res => res.text())
+  .then(html => navbar.innerHTML = html);
+</script>
+
+<div class="wrap">
+
+  <h1>Contact Support</h1>
+  <p>Our team is always ready to assist. Send us a message and we’ll respond ASAP.</p>
+
+  <label>Your Name</label>
+  <input type="text" placeholder="Your full name">
+
+  <label>Your Email</label>
+  <input type="email" placeholder="you@example.com">
+
+  <label>Your Message</label>
+  <textarea placeholder="Describe your issue or question..."></textarea>
+
+  <button class="btn">Send Message</button>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — You’re Set!</title>
+
+<style>
+  :root{
+    --accent:#ff6b00;
+    --bg:#0f1724;
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui;
+    text-align:center;
+    margin:0;
+  }
+
+  .wrap{
+    margin-top:140px;
+    padding:20px;
+  }
+
+  h1{
+    font-size:36px;
+    font-weight:900;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+
+  p{
+    opacity:0.75;
+    max-width:450px;
+    margin:10px auto 0;
+    line-height:1.6;
+  }
+
+  .btn{
+    margin-top:40px;
+    padding:15px 32px;
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+    border-radius:12px;
+    font-size:17px;
+    text-decoration:none;
+    display:inline-block;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>You're All Set 🎉</h1>
+
+  <p>Your Demsify experience is now personalized.  
+     Discover videos, join classes, apply for gigs, connect with musicians,  
+     and grow your music journey.</p>
+
+  <a href="index.html" class="btn">Start Exploring</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Post Marketplace Item</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --input:#131c2e;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:120px;
+    max-width:900px;
+    padding:20px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+
+  .sub{
+    opacity:0.7;
+    margin-bottom:25px;
+  }
+
+  .box{
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    border:1px solid var(--border);
+  }
+
+  label{
+    font-size:14px;
+    opacity:0.75;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  input, textarea, select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--input);
+    color:white;
+    margin-bottom:18px;
+    font-size:14px;
+  }
+
+  textarea{
+    height:140px;
+  }
+
+  .btn{
+    padding:14px 20px;
+    background:var(--accent);
+    border:none;
+    color:white;
+    border-radius:12px;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    width:100%;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<section class="wrap">
+
+  <h1>Post a New Item</h1>
+  <div class="sub">Sell instruments, studio gear, accessories & more.</div>
+
+  <div class="box">
+
+    <label>Item Title</label>
+    <input type="text" placeholder="e.g. Yamaha Acoustic Guitar" name="itemTitle">
+
+    <label>Price (₦)</label>
+    <input type="number" placeholder="45000" name="price">
+
+    <label>Condition</label>
+    <select name="condition">
+      <option>New</option>
+      <option>Fairly Used</option>
+      <option>Used</option>
+    </select>
+
+    <label>Location</label>
+    <input type="text" placeholder="e.g. Yaba, Lagos" name="location">
+
+    <label>Upload Image</label>
+    <input type="file" name="image">
+
+    <label>Description</label>
+    <textarea placeholder="Describe the item, condition, usage, and other details." name="description"></textarea>
+
+    <button class="btn">Post Item</button>
+
+  </div>
+
+</section>
+
+</body>
+</html>

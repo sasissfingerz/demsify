@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — FAQ</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.07);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:20px;
+  }
+
+  .faq{
+    background:var(--card);
+    padding:18px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    margin-bottom:14px;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .faq:hover{
+    border-color:var(--accent);
+  }
+
+  .q{
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .a{
+    margin-top:8px;
+    opacity:0.75;
+    font-size:14px;
+    line-height:1.5;
+    display:none;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(r => r.text())
+    .then(h => navbar.innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Frequently Asked Questions</h1>
+
+  <div class="faq" onclick="toggleFaq(this)">
+    <div class="q">How do I upload a video to Showcase?</div>
+    <div class="a">Go to Showcase → Upload Video. Select your file, add a title, and publish it.</div>
+  </div>
+
+  <div class="faq" onclick="toggleFaq(this)">
+    <div class="q">How do I apply for a job?</div>
+    <div class="a">Open the Job Details page and click “Apply”. You can attach samples and message the employer.</div>
+  </div>
+
+  <div class="faq" onclick="toggleFaq(this)">
+    <div class="q">How do I join a live class?</div>
+    <div class="a">Go to Classes → Upcoming → Join. You’ll be redirected to the live classroom.</div>
+  </div>
+
+  <div class="faq" onclick="toggleFaq(this)">
+    <div class="q">How do I become a teacher on Demsify?</div>
+    <div class="a">Submit your application from the Teacher Dashboard under “Apply to Teach”.</div>
+  </div>
+
+  <div class="faq" onclick="toggleFaq(this)">
+    <div class="q">I forgot my password. What should I do?</div>
+    <div class="a">Tap the “Forgot Password” link on the login page to reset it.</div>
+  </div>
+
+</div>
+
+<script>
+function toggleFaq(box){
+  const ans = box.querySelector(".a");
+  ans.style.display = ans.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

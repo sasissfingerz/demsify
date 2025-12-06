@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Musicians Directory</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.12);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:1100px;
+    padding:20px 30px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:5px;
+  }
+
+  .sub{
+    opacity:0.75;
+    margin-bottom:25px;
+  }
+
+  /* SEARCH */
+  .search-bar{
+    background:var(--card);
+    padding:12px 16px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+
+  .search-bar input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    font-size:15px;
+    color:white;
+  }
+
+  /* FILTERS */
+  .filters{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    margin-bottom:25px;
+  }
+
+  .filter{
+    background:var(--input);
+    padding:10px 16px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    font-size:14px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:0.25s;
+  }
+
+  .filter:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .filter.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:white;
+  }
+
+  /* GRID */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+    gap:22px;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    border:1px solid var(--border);
+    text-align:center;
+    transition:0.25s;
+    animation:fadeIn 0.4s ease;
+  }
+
+  .card:hover{
+    border-color:var(--accent);
+    transform:translateY(-6px);
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .avatar{
+    width:95px;
+    height:95px;
+    border-radius:16px;
+    object-fit:cover;
+    margin-bottom:12px;
+  }
+
+  .name{
+    font-size:16px;
+    font-weight:700;
+    margin-top:4px;
+  }
+
+  .meta{
+    opacity:0.7;
+    font-size:13px;
+    margin-top:4px;
+  }
+
+  .btn-row{
+    margin-top:14px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+  }
+
+  .btn{
+    padding:8px 14px;
+    border-radius:10px;
+    background:var(--accent);
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  .btn-outline{
+    padding:8px 14px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.25);
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  .btn-outline:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* Empty */
+  .empty{
+    display:none;
+    text-align:center;
+    opacity:0.6;
+    font-size:16px;
+    margin-top:40px;
+  }
+
+  @media(max-width:700px){
+    .wrap{padding:20px;}
+    h1{font-size:26px;}
+  }
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="wrap">
+
+  <h1>Explore Musicians</h1>
+  <div class="sub">Find musicians, vocalists, instrumentalists and creators.</div>
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search musicians...">
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter active" data-filter="all">All</div>
+    <div class="filter" data-filter="vocalist">Vocalists</div>
+    <div class="filter" data-filter="guitarist">Guitarists</div>
+    <div class="filter" data-filter="piano">Pianists</div>
+    <div class="filter" data-filter="drum">Drummers</div>
+    <div class="filter" data-filter="sax">Saxophonists</div>
+    <div class="filter" data-filter="producer">Producers</div>
+    <div class="filter" data-filter="lagos">Lagos</div>
+    <div class="filter" data-filter="abuja">Abuja</div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid" id="musicianGrid">
+
+    <div class="card" data-type="guitarist lagos">
+      <img src="https://randomuser.me/api/portraits/men/16.jpg" class="avatar">
+      <div class="name">Samuel Strings</div>
+      <div class="meta">Guitarist • Lagos</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Follow</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="vocalist abuja">
+      <img src="https://randomuser.me/api/portraits/women/29.jpg" class="avatar">
+      <div class="name">Glory Harmony</div>
+      <div class="meta">Vocalist • Abuja</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Follow</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="piano ibadan">
+      <img src="https://randomuser.me/api/portraits/men/35.jpg" class="avatar">
+      <div class="name">Pastor Keys</div>
+      <div class="meta">Keyboardist • Ibadan</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Follow</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="drum lagos">
+      <img src="https://randomuser.me/api/portraits/men/50.jpg" class="avatar">
+      <div class="name">Daniel Drums</div>
+      <div class="meta">Drummer • Lagos</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Follow</a>
+      </div>
+    </div>
+
+    <div class="card" data-type="sax ph">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" class="avatar">
+      <div class="name">Sax Lady Faith</div>
+      <div class="meta">Saxophonist • PH City</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Follow</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="emptyState" class="empty">No musicians match this filter.</div>
+
+</section>
+
+<script>
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".card");
+const emptyState = document.getElementById("emptyState");
+
+filters.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    filters.forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+
+    const filter = btn.dataset.filter;
+    let count = 0;
+
+    cards.forEach(card => {
+      if(filter === "all" || card.dataset.type.includes(filter)){
+        card.style.display = "block";
+        count++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    emptyState.style.display = count === 0 ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>

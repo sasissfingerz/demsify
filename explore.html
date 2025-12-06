@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Explore</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:85px;
+    padding:20px;
+    max-width:1150px;
+    margin:auto;
+    padding-bottom:60px;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  h2{
+    font-size:22px;
+    font-weight:700;
+    margin:28px 0 12px;
+  }
+
+  /* horizontal scrolls */
+  .scroll-x{
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    padding-bottom:10px;
+  }
+
+  .scroll-x::-webkit-scrollbar{
+    height:6px;
+  }
+  .scroll-x::-webkit-scrollbar-thumb{
+    background:#222b3f;
+    border-radius:10px;
+  }
+
+  /* musician cards */
+  .musician-card{
+    width:140px;
+    padding:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    text-align:center;
+    flex-shrink:0;
+  }
+
+  .musician-card img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+  }
+
+  .musician-card .name{
+    font-size:14px;
+    font-weight:700;
+  }
+
+  .musician-card .tag{
+    font-size:12px;
+    opacity:0.65;
+  }
+
+  /* video thumbnails */
+  .video-thumb{
+    width:200px;
+    height:120px;
+    border-radius:12px;
+    object-fit:cover;
+    flex-shrink:0;
+  }
+
+  /* category tags */
+  .cat-tag{
+    padding:10px 16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    font-size:14px;
+    flex-shrink:0;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .cat-tag:hover{
+    border-color:var(--accent);
+  }
+
+  /* job cards */
+  .job-card{
+    background:var(--card);
+    padding:16px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    min-width:240px;
+    flex-shrink:0;
+  }
+
+  .job-card .title{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+
+  .job-card .sub{
+    font-size:13px;
+    opacity:0.75;
+  }
+
+  /* marketplace */
+  .market-card{
+    width:160px;
+    flex-shrink:0;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:10px;
+  }
+
+  .market-card img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:8px;
+  }
+
+  .market-card .name{
+    font-size:14px;
+    font-weight:700;
+  }
+
+  .market-card .price{
+    font-size:13px;
+    opacity:0.75;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(h => navbar.innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Explore</h1>
+
+  <!-- trending musicians -->
+  <h2>Trending Musicians</h2>
+  <div class="scroll-x">
+
+    <div class="musician-card">
+      <img src="https://randomuser.me/api/portraits/men/11.jpg">
+      <div class="name">@strings</div>
+      <div class="tag">Guitarist</div>
+    </div>
+
+    <div class="musician-card">
+      <img src="https://randomuser.me/api/portraits/women/22.jpg">
+      <div class="name">@voicequeen</div>
+      <div class="tag">Vocalist</div>
+    </div>
+
+    <div class="musician-card">
+      <img src="https://randomuser.me/api/portraits/men/33.jpg">
+      <div class="name">@beatgod</div>
+      <div class="tag">Producer</div>
+    </div>
+
+    <div class="musician-card">
+      <img src="https://randomuser.me/api/portraits/men/44.jpg">
+      <div class="name">@kingsax</div>
+      <div class="tag">Saxophonist</div>
+    </div>
+
+  </div>
+
+  <!-- trending videos -->
+  <h2>Trending Videos</h2>
+  <div class="scroll-x">
+    <img src="https://i.ytimg.com/vi/2Vv-BfVoq4g/maxresdefault.jpg" class="video-thumb">
+    <img src="https://i.ytimg.com/vi/mW6G3nh5iYU/maxresdefault.jpg" class="video-thumb">
+    <img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" class="video-thumb">
+    <img src="https://i.ytimg.com/vi/Nrj2V2XYuR0/maxresdefault.jpg" class="video-thumb">
+  </div>
+
+  <!-- categories -->
+  <h2>Categories</h2>
+  <div class="scroll-x">
+    <div class="cat-tag">Guitar</div>
+    <div class="cat-tag">Vocals</div>
+    <div class="cat-tag">Piano</div>
+    <div class="cat-tag">Production</div>
+    <div class="cat-tag">Drums</div>
+    <div class="cat-tag">Bass</div>
+    <div class="cat-tag">Choir Training</div>
+    <div class="cat-tag">Afrobeat</div>
+  </div>
+
+  <!-- featured teachers -->
+  <h2>Featured Teachers</h2>
+  <div class="scroll-x">
+    <div class="musician-card">
+      <img src="https://randomuser.me/api/portraits/women/25.jpg">
+      <div class="name">@coachadunni</div>
+      <div class="tag">Vocals Coach</div>
+    </div>
+
+    <div class="musician-card">
+      <img src="https://randomuser.me/api/portraits/men/28.jpg">
+      <div class="name">@mrpiano</div>
+      <div class="tag">Piano Teacher</div>
+    </div>
+
+    <div class="musician-card">
+      <img src="https://randomuser.me/api/portraits/men/6.jpg">
+      <div class="name">@producersam</div>
+      <div class="tag">Producer</div>
+    </div>
+  </div>
+
+  <!-- top jobs -->
+  <h2>Top Opportunities</h2>
+  <div class="scroll-x">
+    <div class="job-card">
+      <div class="title">Live Band Guitarist</div>
+      <div class="sub">Lagos • Weekend gig</div>
+    </div>
+
+    <div class="job-card">
+      <div class="title">Church Keyboardist</div>
+      <div class="sub">Abuja • Sunday only</div>
+    </div>
+
+    <div class="job-card">
+      <div class="title">Choir Trainer Needed</div>
+      <div class="sub">Port Harcourt</div>
+    </div>
+  </div>
+
+  <!-- marketplace -->
+  <h2>Top Marketplace Deals</h2>
+  <div class="scroll-x">
+
+    <div class="market-card">
+      <img src="https://i.imgur.com/7bK2s7N.jpeg">
+      <div class="name">Acoustic Guitar</div>
+      <div class="price">₦45,000</div>
+    </div>
+
+    <div class="market-card">
+      <img src="https://i.imgur.com/tZRhiDU.jpeg">
+      <div class="name">Studio Mic</div>
+      <div class="price">₦30,000</div>
+    </div>
+
+    <div class="market-card">
+      <img src="https://i.imgur.com/0GQpXwZ.jpeg">
+      <div class="name">Used Drum Set</div>
+      <div class="price">₦95,000</div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

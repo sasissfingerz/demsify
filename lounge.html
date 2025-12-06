@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Musician Lounge</title>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1120;
+      --accent:#ff6b00;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    body{
+      margin:0;
+      padding:0;
+      background:var(--bg);
+      color:white;
+      font-family:Inter, system-ui, Arial;
+    }
+
+    .lounge{
+      margin-top:120px;
+      max-width:900px;
+      padding:20px 40px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    h1{
+      font-size:34px;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    p.sub{
+      opacity:0.75;
+      margin-bottom:28px;
+      line-height:1.5;
+    }
+
+    .post-card{
+      background:var(--card);
+      padding:20px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      margin-bottom:22px;
+      transition:0.25s;
+      cursor:pointer;
+    }
+
+    .post-card:hover{
+      border-color:var(--accent);
+      transform:translateY(-5px);
+    }
+
+    .post-title{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .post-user{
+      font-size:14px;
+      opacity:0.6;
+      margin-bottom:12px;
+    }
+
+    .post-snippet{
+      font-size:14px;
+      opacity:0.85;
+      margin-bottom:14px;
+      line-height:1.55;
+    }
+
+    .post-meta{
+      display:flex;
+      gap:20px;
+      font-size:14px;
+      opacity:0.75;
+    }
+
+    @media(max-width:700px){
+      .lounge{
+        padding:20px;
+      }
+      h1{
+        font-size:28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="lounge">
+
+  <h1>Musician Lounge</h1>
+  <p class="sub">
+    A community room where musicians, students, and teachers share tips, ask questions,
+    and grow together.
+  </p>
+
+  <!-- POST 1 -->
+  <div class="post-card">
+    <div class="post-title">How do I improve my finger speed on guitar?</div>
+    <div class="post-user">Posted by @timi • 2 hours ago</div>
+    <div class="post-snippet">
+      I've been practicing alternate picking daily but progress is slow. Any structured
+      drills I can add?
+    </div>
+    <div class="post-meta">
+      <span>💬 12 Replies</span>
+      <span>❤️ 40 Likes</span>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="post-card">
+    <div class="post-title">Best budget microphone for recording vocals?</div>
+    <div class="post-user">Posted by @joyful • 5 hours ago</div>
+    <div class="post-snippet">
+      I'm building a simple home recording setup. Need a mic that sounds clean but won’t break the bank.
+    </div>
+    <div class="post-meta">
+      <span>💬 9 Replies</span>
+      <span>❤️ 22 Likes</span>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="post-card">
+    <div class="post-title">Any drummers here? Need advice on wrist pain.</div>
+    <div class="post-user">Posted by @samdrums • 1 day ago</div>
+    <div class="post-snippet">
+      I get wrist pain when practicing fast rolls. Is it warm-up, grip, or my technique?
+    </div>
+    <div class="post-meta">
+      <span>💬 17 Replies</span>
+      <span>❤️ 35 Likes</span>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>

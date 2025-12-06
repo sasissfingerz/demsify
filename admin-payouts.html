@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify Admin — Payout Requests</title>
+
+<style>
+  body{
+    margin:0;
+    background:#0f1724;
+    color:white;
+    font-family:Inter;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:20px;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:#0b1120;
+    border-radius:14px;
+    overflow:hidden;
+  }
+
+  th, td{
+    padding:14px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+
+  th{
+    background:#111a2f;
+    text-align:left;
+    font-size:14px;
+  }
+
+  .btn-approve{
+    background:#1ed760;
+    padding:6px 14px;
+    border-radius:8px;
+    color:#000;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+  }
+
+  .btn-decline{
+    background:#ff3b3b;
+    padding:6px 14px;
+    border-radius:8px;
+    color:white;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+  }
+
+  tr:hover td{
+    background:#131c2e;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script>
+fetch("admin-navbar.html")
+  .then(r => r.text())
+  .then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Payout Requests</h1>
+
+  <table>
+    <tr>
+      <th>User</th>
+      <th>Amount</th>
+      <th>Bank</th>
+      <th>Status</th>
+    </tr>
+
+    <tr>
+      <td>@kingsax</td>
+      <td>₦15,000</td>
+      <td>GTBank</td>
+      <td>
+        <span class="btn-approve">Approve</span>
+        <span class="btn-decline">Decline</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td>@voicequeen</td>
+      <td>₦22,000</td>
+      <td>Kuda</td>
+      <td>
+        <span class="btn-approve">Approve</span>
+        <span class="btn-decline">Decline</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td>@producer_k</td>
+      <td>₦8,000</td>
+      <td>Opay</td>
+      <td>
+        <span class="btn-approve">Approve</span>
+        <span class="btn-decline">Decline</span>
+      </td>
+    </tr>
+
+  </table>
+
+</div>
+
+</body>
+</html>

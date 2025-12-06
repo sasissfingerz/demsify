@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Upcoming Classes</title>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff6b00;
+      --border:rgba(255,255,255,0.05);
+    }
+
+    body{
+      background:var(--bg);
+      color:white;
+      font-family:Inter, system-ui, Arial;
+      margin:0;
+    }
+
+    .classes{
+      margin-top:120px;
+      padding:20px 40px;
+      max-width:1250px;
+      margin:auto;
+    }
+
+    .classes h1{
+      font-size:36px;
+      font-weight:800;
+      margin-bottom:25px;
+    }
+
+    /* GRID */
+    .class-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+      gap:28px;
+    }
+
+    /* CARD */
+    .class-card{
+      background:var(--card);
+      border-radius:16px;
+      border:1px solid var(--border);
+      padding:20px;
+      transition:0.25s;
+      cursor:pointer;
+    }
+    .class-card:hover{
+      border-color:var(--accent);
+      transform:translateY(-6px);
+    }
+
+    /* TEACHER */
+    .teacher{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:18px;
+    }
+    .teacher img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.1);
+    }
+    .teacher-name{
+      font-size:16px;
+      font-weight:600;
+    }
+
+    /* CLASS TEXT */
+    .class-title{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:12px;
+      line-height:1.3;
+    }
+
+    .class-info{
+      opacity:0.75;
+      font-size:15px;
+      margin-bottom:14px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:4px 10px;
+      background:rgba(255,255,255,0.08);
+      border-radius:6px;
+      font-size:13px;
+      margin-right:6px;
+      margin-bottom:10px;
+    }
+
+    .btn-join{
+      margin-top:10px;
+      display:inline-block;
+      padding:12px 22px;
+      background:var(--accent);
+      border-radius:10px;
+      font-weight:600;
+      font-size:15px;
+      text-decoration:none;
+      color:white;
+      transition:0.2s;
+    }
+    .btn-join:hover{
+      opacity:0.85;
+    }
+
+    @media(max-width:700px){
+      .classes{ padding:20px; }
+      .classes h1{ font-size:28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(h => navbar.innerHTML = h);
+</script>
+
+<section class="classes">
+  <h1>Upcoming Classes</h1>
+
+  <div class="class-grid">
+
+    <!-- CLASS 1 -->
+    <div class="class-card">
+      <div class="teacher">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg">
+        <div class="teacher-name">Mr. Johnson – Guitar Coach</div>
+      </div>
+
+      <div class="class-title">Beginner Guitar Chords & Strumming</div>
+
+      <div class="class-info">
+        Date: Feb 15, 2025 • 5:00 PM<br>
+        Duration: 1 hr
+      </div>
+
+      <span class="tag">Beginner</span>
+      <span class="tag">Guitar</span><br>
+
+      <a href="#" class="btn-join">Set Reminder</a>
+    </div>
+
+    <!-- CLASS 2 -->
+    <div class="class-card">
+      <div class="teacher">
+        <img src="https://randomuser.me/api/portraits/women/45.jpg">
+        <div class="teacher-name">Mrs. Amanda – Vocal Trainer</div>
+      </div>
+
+      <div class="class-title">Vocal Projection & Breath Control</div>
+
+      <div class="class-info">
+        Date: Feb 18, 2025 • 7:30 PM<br>
+        Duration: 1 hr
+      </div>
+
+      <span class="tag">Intermediate</span>
+      <span class="tag">Vocals</span><br>
+
+      <a href="#" class="btn-join">Set Reminder</a>
+    </div>
+
+    <!-- CLASS 3 -->
+    <div class="class-card">
+      <div class="teacher">
+        <img src="https://randomuser.me/api/portraits/men/67.jpg">
+        <div class="teacher-name">Drumlord – Drum Instructor</div>
+      </div>
+
+      <div class="class-title">Mastering Basic Drum Patterns</div>
+
+      <div class="class-info">
+        Date: Feb 20, 2025 • 4:00 PM<br>
+        Duration: 1 hr
+      </div>
+
+      <span class="tag">Beginner</span>
+      <span class="tag">Drums</span><br>
+
+      <a href="#" class="btn-join">Set Reminder</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Settings</title>
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1120; --accent:#ff6b00; --muted:rgba(255,255,255,0.75);
+    }
+    body{
+      margin:0; font-family:Inter, system-ui, Arial; background:var(--bg); color:white;
+    }
+
+    .settings{
+      max-width:1000px; margin:120px auto; padding:24px;
+    }
+
+    h1{font-size:28px; margin:0 0 14px 0; font-weight:800;}
+    p.lead{opacity:0.8; margin:0 0 24px 0;}
+
+    .grid{
+      display:grid; gap:20px; grid-template-columns: 1fr 320px;
+    }
+
+    .card{
+      background:var(--card); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Left column items */
+    .section{margin-bottom:16px;}
+    .section h2{font-size:16px; margin:0 0 10px 0; font-weight:700;}
+    .row{display:flex; flex-direction:column; gap:8px; margin-bottom:12px;}
+    label{font-size:14px; opacity:0.9;}
+    input[type="text"], input[type="email"], input[type="password"], select{
+      padding:10px 12px; border-radius:8px; background:#0f1728; border:1px solid rgba(255,255,255,0.06); color:white;
+    }
+
+    .switch{
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .switch input{ width:18px; height:18px; }
+
+    .btn{
+      display:inline-block; padding:10px 14px; border-radius:10px; background:var(--accent); color:white; text-decoration:none; font-weight:700;
+      border:none; cursor:pointer;
+    }
+
+    .btn-ghost{
+      background:transparent; border:1px solid rgba(255,255,255,0.06); color:white;
+    }
+
+    /* Danger */
+    .danger{ background:linear-gradient(90deg,#ff4b2b,#ff6b00); }
+    .danger-ghost{ border:1px solid rgba(255,75,43,0.15); color:#ff6b00; }
+
+    /* Right column (sidebar) */
+    .sidebar h3{margin-top:0;}
+    .info-row{font-size:14px; opacity:0.85; margin-bottom:8px;}
+
+    /* small controls */
+    .field-inline{display:flex; gap:8px; align-items:center;}
+    .small{font-size:13px; opacity:0.8;}
+
+    @media(max-width:980px){
+      .grid{grid-template-columns:1fr;}
+      .settings{margin:80px 16px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR INCLUDE -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="settings">
+  <h1>Account Settings</h1>
+  <p class="lead">Manage notifications, privacy, security, subscriptions, and preferences for your Demsify account.</p>
+
+  <div class="grid">
+
+    <!-- LEFT: main settings -->
+    <div>
+
+      <!-- Notifications -->
+      <div class="card section">
+        <h2>Notifications</h2>
+        <div class="row">
+          <label class="switch"><input type="checkbox" checked> New messages</label>
+          <label class="switch"><input type="checkbox" checked> Class reminders</label>
+          <label class="switch"><input type="checkbox"> New followers</label>
+          <label class="switch"><input type="checkbox"> Marketing & updates</label>
+        </div>
+        <div class="small">Tip: Turn off marketing emails if you only want essential app notifications.</div>
+      </div>
+
+      <!-- Privacy -->
+      <div class="card section">
+        <h2>Privacy</h2>
+        <div class="row">
+          <label>Profile visibility</label>
+          <select>
+            <option>Public — Anyone can view</option>
+            <option>Community — Logged in users only</option>
+            <option>Private — Only me</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label class="switch"><input type="checkbox" checked> Allow connection requests</label>
+          <label class="switch"><input type="checkbox"> Show profile in search</label>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="card section">
+        <h2>Security</h2>
+
+        <div class="row">
+          <label>Change password</label>
+          <div class="field-inline">
+            <input type="password" placeholder="New password">
+            <input type="password" placeholder="Confirm password">
+            <button class="btn btn-ghost">Update</button>
+          </div>
+          <div class="small">Use a strong password (12+ characters) and enable 2FA.</div>
+        </div>
+
+        <div class="row">
+          <label>Two-factor authentication (2FA)</label>
+          <div class="field-inline">
+            <button class="btn">Enable 2FA</button>
+            <button class="btn btn-ghost">Manage 2FA</button>
+          </div>
+          <div class="small">We recommend using an authenticator app (e.g., Google Authenticator).</div>
+        </div>
+      </div>
+
+      <!-- Payments & Subscriptions -->
+      <div class="card section">
+        <h2>Payments & Subscriptions</h2>
+
+        <div class="row">
+          <label>Payment method</label>
+          <select>
+            <option>Paystack / Card ending •••• 4242</option>
+            <option>Bank transfer</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Active subscription</label>
+          <div class="field-inline">
+            <div class="small">Demsify Pro • Monthly • Next billing: Dec 10, 2025</div>
+            <button class="btn btn-ghost">Manage</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Preferences -->
+      <div class="card section">
+        <h2>Preferences</h2>
+        <div class="row">
+          <label>Language</label>
+          <select>
+            <option>English (EN)</option>
+            <option>Yoruba</option>
+            <option>Igbo</option>
+            <option>Hausa</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Content preferences</label>
+          <div class="field-inline">
+            <label><input type="checkbox" checked> Show trending on home</label>
+            <label><input type="checkbox" checked> Personalized recommendations</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delete account -->
+      <div class="card section">
+        <h2>Danger Zone</h2>
+        <div class="row">
+          <div class="small">Permanently delete your account. This action cannot be undone. All your content, messages and purchases will be removed.</div>
+          <div style="margin-top:12px;">
+            <button class="btn danger">Delete account</button>
+            <button class="btn btn-ghost danger-ghost">Deactivate temporarily</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: sidebar -->
+    <aside class="sidebar">
+      <div class="card">
+        <h3>Account</h3>
+        <div class="info-row"><strong>Email:</strong> you@example.com</div>
+        <div class="info-row"><strong>Username:</strong> @you</div>
+        <div class="info-row"><strong>Member since:</strong> Jan 2025</div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3>Connected accounts</h3>
+        <div class="row">
+          <label class="switch"><input type="checkbox"> Connect Instagram</label>
+          <label class="switch"><input type="checkbox"> Connect YouTube</label>
+          <label class="switch"><input type="checkbox"> Connect SoundCloud</label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3>Security tips</h3>
+        <div class="small">• Use an authenticator app for 2FA<br>• Avoid public Wi-Fi for payments<br>• Use strong unique passwords</div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Item Details</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:120px;
+    max-width:1100px;
+    padding:20px 30px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:8px;
+  }
+
+  .sub{
+    opacity:0.7;
+    margin-bottom:25px;
+  }
+
+  /* Main Grid */
+  .item-box{
+    background:var(--card);
+    padding:20px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+  }
+
+  /* Image */
+  .item-img{
+    width:100%;
+    height:350px;
+    border-radius:14px;
+    object-fit:cover;
+    background:#111;
+    transition:0.25s;
+  }
+  .item-img:hover{
+    transform:scale(1.02);
+  }
+
+  .price{
+    font-size:28px;
+    font-weight:800;
+    color:var(--accent);
+    margin:10px 0 14px;
+  }
+
+  .info{
+    opacity:0.8;
+    font-size:15px;
+    margin-bottom:18px;
+  }
+
+  .section-title{
+    font-size:18px;
+    font-weight:700;
+    margin:25px 0 10px;
+  }
+
+  .detail-line{
+    margin-bottom:8px;
+    opacity:0.85;
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  /* Buttons */
+  .btn-row{
+    margin-top:25px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    padding:14px 20px;
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+    font-size:15px;
+    border-radius:12px;
+    text-decoration:none;
+  }
+  .btn:hover{opacity:0.85;}
+
+  .btn-outline{
+    padding:14px 20px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.25);
+    color:white;
+    font-weight:700;
+    border-radius:12px;
+    text-decoration:none;
+  }
+  .btn-outline:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  @media(max-width:850px){
+    .item-box{
+      grid-template-columns:1fr;
+    }
+    .item-img{
+      height:260px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<section class="wrap">
+
+  <h1>Acoustic Guitar</h1>
+  <div class="sub">Posted by @sellername</div>
+
+  <div class="item-box">
+
+    <img src="https://images.pexels.com/photos/164935/pexels-photo-164935.jpeg" class="item-img">
+
+    <div>
+
+      <div class="price">₦45,000</div>
+
+      <div class="info">Fairly Used • Ikorodu, Lagos</div>
+
+      <div class="section-title">Description</div>
+      <div class="detail-line">
+        Very clean acoustic guitar, perfect strings, good tuning pegs,
+        no cracks. Suitable for beginners and intermediate players.
+      </div>
+
+      <div class="section-title">Seller Info</div>
+      <div class="detail-line">Name: John Samuel</div>
+      <div class="detail-line">Location: Ikorodu, Lagos</div>
+      <div class="detail-line">Phone: 0812 345 6789</div>
+
+      <div class="btn-row">
+        <a href="chat.html" class="btn">Chat Seller</a>
+        <a href="#" class="btn-outline" onclick="saveItem()">Save Item</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+function saveItem(){
+  alert("Item saved (placeholder). Connect to backend later.");
+}
+</script>
+
+</body>
+</html>

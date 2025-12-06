@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify Admin — Dashboard</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family:Inter, system-ui;
+    color:white;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:900;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    display:block;
+    padding:12px 0;
+    color:white;
+    text-decoration:none;
+    opacity:0.85;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:34px;
+    font-weight:900;
+    margin-bottom:20px;
+  }
+
+  /* STATS */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:20px;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:20px;
+    border:1px solid var(--border);
+    transition:0.25s;
+  }
+
+  .card:hover{
+    border-color:var(--accent);
+    transform:translateY(-5px);
+  }
+
+  .title{
+    font-size:14px;
+    opacity:0.7;
+  }
+
+  .value{
+    margin-top:6px;
+    font-size:26px;
+    font-weight:800;
+    color:var(--accent);
+  }
+
+  /* QUICK LINKS */
+  .quick-links{
+    margin-top:40px;
+  }
+
+  .quick-links h2{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:16px;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:14px 24px;
+    background:var(--accent);
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+    color:white;
+    margin-right:10px;
+    margin-bottom:10px;
+  }
+
+  @media(max-width:800px){
+    .sidebar{display:none;}
+    .main{margin-left:0;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin.html" class="side-link">Dashboard</a>
+  <a href="admin-users.html" class="side-link">Users</a>
+  <a href="admin-videos.html" class="side-link">Videos</a>
+  <a href="admin-jobs.html" class="side-link">Jobs</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-reports.html" class="side-link">Reports</a>
+  <a href="admin-finance.html" class="side-link">Finance</a>
+</div>
+
+<!-- MAIN -->
+<section class="main">
+
+  <h1>Admin Dashboard</h1>
+
+  <div class="stats">
+
+    <div class="card">
+      <div class="title">Total Users</div>
+      <div class="value">12,430</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Uploaded Videos</div>
+      <div class="value">3,051</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Jobs Posted</div>
+      <div class="value">281</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Marketplace Items</div>
+      <div class="value">744</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Reports Filed</div>
+      <div class="value">45</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Total Revenue</div>
+      <div class="value">₦452,000</div>
+    </div>
+
+  </div>
+
+  <div class="quick-links">
+    <h2>Quick Actions</h2>
+
+    <a href="admin-users.html" class="btn">Manage Users</a>
+    <a href="admin-videos.html" class="btn">Manage Videos</a>
+    <a href="admin-jobs.html" class="btn">Manage Jobs</a>
+    <a href="admin-reports.html" class="btn">View Reports</a>
+    <a href="admin-finance.html" class="btn">Finance Dashboard</a>
+  </div>
+
+</section>
+
+</body>
+</html>

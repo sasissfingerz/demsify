@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Following</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrapper{
+    margin-top:110px;
+    max-width:900px;
+    padding:20px 30px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:24px;
+  }
+
+  .user-card{
+    background:var(--card);
+    padding:16px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:16px;
+    transition:0.25s;
+  }
+
+  .user-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+
+  .user-img{
+    width:60px;
+    height:60px;
+    border-radius:12px;
+    object-fit:cover;
+  }
+
+  .user-info{
+    flex:1;
+  }
+
+  .name{
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .skill{
+    font-size:13px;
+    opacity:0.75;
+    margin-top:4px;
+  }
+
+  .btn-unfollow{
+    padding:10px 16px;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+    border:1px solid rgba(255,255,255,0.25);
+    white-space:nowrap;
+  }
+
+  .btn-unfollow:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  @media(max-width:700px){
+    .wrapper{padding:20px;}
+  }
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(html => navbar.innerHTML = html);
+</script>
+
+<section class="wrapper">
+
+  <h1>You Are Following</h1>
+
+  <!-- User 1 -->
+  <div class="user-card">
+    <img src="https://randomuser.me/api/portraits/men/10.jpg" class="user-img">
+    <div class="user-info">
+      <div class="name">Prince Melody</div>
+      <div class="skill">Drummer</div>
+    </div>
+    <a href="#" class="btn-unfollow">Unfollow</a>
+  </div>
+
+  <!-- User 2 (fixed wrapper) -->
+  <div class="user-card">
+    <img src="https://randomuser.me/api/portraits/women/52.jpg" class="user-img">
+    <div class="user-info">
+      <div class="name">Glory Harmony</div>
+      <div class="skill">Choir Coach</div>
+    </div>
+    <a href="#" class="btn-unfollow">Unfollow</a>
+  </div>
+
+  <!-- User 3 -->
+  <div class="user-card">
+    <img src="https://randomuser.me/api/portraits/men/39.jpg" class="user-img">
+    <div class="user-info">
+      <div class="name">Michael Keys</div>
+      <div class="skill">Pianist</div>
+    </div>
+    <a href="#" class="btn-unfollow">Unfollow</a>
+  </div>
+
+</section>
+
+</body>
+</html>

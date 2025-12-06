@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Notifications</title>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1120;
+      --accent:#ff6b00;
+      --border:rgba(255,255,255,0.06);
+    }
+
+    body{
+      background:var(--bg);
+      color:white;
+      font-family:Inter, system-ui, Arial;
+      margin:0;
+      padding:0;
+    }
+
+    .notifications{
+      margin-top:90px;
+      max-width:850px;
+      margin-left:auto;
+      margin-right:auto;
+      padding:20px 30px;
+    }
+
+    h1{
+      font-size:32px;
+      font-weight:800;
+      margin-bottom:4px;
+    }
+
+    .sub{
+      opacity:0.75;
+      margin-bottom:20px;
+    }
+
+    /* Mark all read */
+    .mark-read{
+      padding:10px 16px;
+      border-radius:10px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+      font-size:14px;
+      cursor:pointer;
+      margin-bottom:20px;
+      transition:0.25s;
+    }
+
+    .mark-read:hover{
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+
+    /* Tabs */
+    .tabs{
+      display:flex;
+      gap:12px;
+      overflow-x:auto;
+      margin-bottom:25px;
+    }
+
+    .tab{
+      padding:10px 16px;
+      background:#131c2e;
+      border-radius:10px;
+      border:1px solid var(--border);
+      white-space:nowrap;
+      cursor:pointer;
+      font-size:14px;
+      opacity:0.85;
+      transition:0.25s;
+    }
+
+    .tab:hover{
+      border-color:var(--accent);
+      opacity:1;
+    }
+
+    .tab.active{
+      background:var(--accent);
+      border-color:var(--accent);
+      opacity:1;
+    }
+
+    /* Notification card */
+    .note-card{
+      background:var(--card);
+      padding:16px;
+      margin-bottom:16px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      transition:0.25s;
+      cursor:pointer;
+      animation:fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .note-card:hover{
+      transform:translateY(-4px);
+      border-color:var(--accent);
+    }
+
+    .note-card.unread{
+      border-left:4px solid var(--accent);
+      padding-left:12px;
+      background:#131a2f;
+    }
+
+    .note-icon{
+      font-size:24px;
+      padding:10px;
+      background:#131c2e;
+      border-radius:10px;
+      min-width:45px;
+      text-align:center;
+    }
+
+    .note-body{
+      flex:1;
+    }
+
+    .note-title{
+      font-size:15px;
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .note-text{
+      opacity:0.75;
+      margin-bottom:6px;
+      font-size:14px;
+    }
+
+    .note-time{
+      font-size:13px;
+      opacity:0.5;
+    }
+
+    /* Empty state */
+    .empty{
+      text-align:center;
+      opacity:0.6;
+      margin-top:40px;
+      font-size:16px;
+      display:none;
+    }
+
+    @media(max-width:700px){
+      .notifications{padding:20px;}
+      h1{font-size:26px;}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => (document.getElementById("navbar").innerHTML = html));
+</script>
+
+<section class="notifications">
+
+  <h1>Notifications</h1>
+  <div class="sub">All your updates in one place.</div>
+
+  <button class="mark-read" onclick="markAllRead()">Mark all as read</button>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" data-filter="all">All</div>
+    <div class="tab" data-filter="msg">Messages</div>
+    <div class="tab" data-filter="class">Classes</div>
+    <div class="tab" data-filter="follow">Followers</div>
+    <div class="tab" data-filter="job">Jobs</div>
+    <div class="tab" data-filter="market">Marketplace</div>
+    <div class="tab" data-filter="system">System</div>
+  </div>
+
+  <div id="emptyMessage" class="empty">No notifications for this category.</div>
+
+  <!-- Notification 1 -->
+  <div class="note-card unread" data-type="msg">
+    <div class="note-icon">💬</div>
+    <div class="note-body">
+      <div class="note-title">New message</div>
+      <div class="note-text">@emma sent you a new message.</div>
+      <div class="note-time">2 minutes ago</div>
+    </div>
+  </div>
+
+  <!-- Notification 2 -->
+  <div class="note-card" data-type="class">
+    <div class="note-icon">📢</div>
+    <div class="note-body">
+      <div class="note-title">Class Reminder</div>
+      <div class="note-text">Your live class “Beginner Guitar Chords” starts in 1 hour.</div>
+      <div class="note-time">1 hour ago</div>
+    </div>
+  </div>
+
+  <!-- Notification 3 -->
+  <div class="note-card unread" data-type="follow">
+    <div class="note-icon">❤️</div>
+    <div class="note-body">
+      <div class="note-title">New follower</div>
+      <div class="note-text">@jaymusic started following you.</div>
+      <div class="note-time">3 hours ago</div>
+    </div>
+  </div>
+
+  <!-- Notification 4 -->
+  <div class="note-card" data-type="system">
+    <div class="note-icon">🎬</div>
+    <div class="note-body">
+      <div class="note-title">New comment</div>
+      <div class="note-text">Someone commented on your showcase video.</div>
+      <div class="note-time">Yesterday</div>
+    </div>
+  </div>
+
+  <!-- Notification 5 -->
+  <div class="note-card" data-type="job">
+    <div class="note-icon">💼</div>
+    <div class="note-body">
+      <div class="note-title">Job Update</div>
+      <div class="note-text">Your application for “Live Band Guitarist” was viewed.</div>
+      <div class="note-time">2 days ago</div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+/* FILTERING */
+const tabs = document.querySelectorAll(".tab");
+const cards = document.querySelectorAll(".note-card");
+const emptyMsg = document.getElementById("emptyMessage");
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+
+    const filter = tab.dataset.filter;
+    let shown = 0;
+
+    cards.forEach(card => {
+      if (filter === "all" || card.dataset.type === filter){
+        card.style.display = "flex";
+        shown++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    emptyMsg.style.display = shown === 0 ? "block" : "none";
+  });
+});
+
+/* MARK ALL READ */
+function markAllRead(){
+  cards.forEach(card => card.classList.remove("unread"));
+}
+</script>
+
+</body>
+</html>

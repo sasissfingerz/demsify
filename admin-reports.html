@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Admin Reports</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    color:white;
+    opacity:0.85;
+    display:block;
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:20px;
+  }
+
+  /* REPORT LIST */
+  .report-card{
+    background:var(--card);
+    padding:18px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    margin-bottom:20px;
+  }
+
+  .type{
+    font-size:14px;
+    font-weight:700;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+
+  .meta{
+    font-size:14px;
+    opacity:0.8;
+    margin-bottom:10px;
+  }
+
+  .btn{
+    padding:8px 14px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+  }
+
+  @media(max-width:800px){
+    .sidebar{display:none;}
+    .main{margin-left:0;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="admin-users.html" class="side-link">Users</a>
+  <a href="admin-videos.html" class="side-link">Videos</a>
+  <a href="admin-jobs.html" class="side-link">Jobs</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-reports.html" class="side-link">Reports</a>
+</div>
+
+<!-- MAIN -->
+<section class="main">
+
+  <h1>Flagged Reports</h1>
+
+  <!-- Report 1 -->
+  <div class="report-card">
+    <div class="type">Flagged User</div>
+    <div class="meta">Reported User: @jay • By: @emma • 5 mins ago</div>
+    <a href="admin-report-details.html" class="btn">Review</a>
+  </div>
+
+  <!-- Report 2 -->
+  <div class="report-card">
+    <div class="type">Flagged Video</div>
+    <div class="meta">Video ID: VID-203 • By: @glory • 12 mins ago</div>
+    <a href="admin-report-details.html" class="btn">Review</a>
+  </div>
+
+  <!-- Report 3 -->
+  <div class="report-card">
+    <div class="type">Flagged Marketplace Item</div>
+    <div class="meta">Item: Studio Mic • By: @producerK • 1 hour ago</div>
+    <a href="admin-report-details.html" class="btn">Review</a>
+  </div>
+
+  <!-- Report 4 -->
+  <div class="report-card">
+    <div class="type">Abusive Message</div>
+    <div class="meta">Chat issue between @john and @tolu • 2 hours ago</div>
+    <a href="admin-report-details.html" class="btn">Review</a>
+  </div>
+
+</section>
+
+</body>
+</html>

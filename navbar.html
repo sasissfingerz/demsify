@@ -1,0 +1,173 @@
+<!-- FINAL NAVIGATION BAR (navbar.html) -->
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#ff6b00;
+    --white:#ffffff;
+    --muted:#a4acb8;
+  }
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  /* MAIN NAV */
+  .nav{
+    width:100%;
+    padding:14px 24px;
+    background:var(--bg);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0; left:0;
+    z-index:99;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    backdrop-filter:blur(6px);
+  }
+
+  .brand{
+    font-size:26px;
+    font-weight:900;
+    letter-spacing:0.5px;
+    color:var(--accent);
+    text-decoration:none;
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:22px;
+  }
+
+  .nav-links a{
+    text-decoration:none;
+    color:var(--white);
+    font-size:15px;
+    opacity:0.85;
+    transition:0.2s;
+    font-weight:500;
+  }
+
+  .nav-links a:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* Icons */
+  .nav-icon{
+    font-size:20px;
+    cursor:pointer;
+    opacity:0.8;
+    transition:0.2s;
+  }
+
+  .nav-icon:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* Hamburger Menu */
+  .menu-btn{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+  }
+
+  /* MOBILE MENU */
+  .mobile-menu{
+    position:fixed;
+    top:0;
+    right:0;
+    width:72%;
+    height:100%;
+    background:var(--card);
+    padding:24px;
+    z-index:98;
+    transform:translateX(100%);
+    transition:0.35s ease;
+    border-left:1px solid rgba(255,255,255,0.06);
+  }
+
+  .mobile-menu.active{
+    transform:translateX(0);
+  }
+
+  .mobile-menu a{
+    display:block;
+    padding:15px 0;
+    font-size:17px;
+    text-decoration:none;
+    color:white;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+
+  @media(max-width:830px){
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+  }
+</style>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { getStorage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+
+  // Export globally so all pages can use Firebase
+  window.auth = getAuth(app);
+  window.db = getFirestore(app);
+  window.storage = getStorage(app);
+
+  console.log("Firebase loaded successfully");
+</script>
+
+
+
+<header class="nav">
+  <a href="index.html" class="brand">Demsify</a>
+
+  <!-- DESKTOP NAV -->
+  <nav class="nav-links">
+    <a href="showcase.html">Showcase</a>
+    <a href="classes.html">Classes</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="lounge.html">Lounge</a>
+
+    <a href="notifications.html" class="nav-icon">🔔</a>
+    <a href="profile.html" class="nav-icon">👤</a>
+  </nav>
+
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="showcase.html">Showcase</a>
+  <a href="classes.html">Classes</a>
+  <a href="jobs.html">Jobs</a>
+  <a href="marketplace.html">Marketplace</a>
+  <a href="lounge.html">Lounge</a>
+  <a href="chat.html">Chat</a>
+  <a href="notifications.html">Notifications</a>
+  <a href="profile.html">Profile</a>
+  <a href="settings.html">Settings</a>
+</div>
+
+<script>
+  function toggleMenu(){
+    document.getElementById("mobileMenu").classList.toggle("active");
+  }
+</script>

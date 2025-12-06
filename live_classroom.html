@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Live Classroom</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    overflow:hidden;
+  }
+
+  /* MAIN WRAPPER */
+  .classroom{
+    margin-top:100px;
+    display:flex;
+    height:calc(100vh - 100px);
+  }
+
+  /* LEFT — VIDEO AREA */
+  .video-area{
+    flex:3.2;
+    margin:20px;
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    border:1px solid var(--border);
+  }
+
+  .class-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+  }
+
+  .title{
+    font-size:20px;
+    font-weight:800;
+  }
+
+  .teacher-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .teacher-info img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+  }
+
+  /* MAIN VIDEO BOX */
+  .video-box{
+    flex:1;
+    background:#000;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#777;
+    font-size:18px;
+    border:1px solid rgba(255,255,255,0.12);
+  }
+
+  /* CONTROLS */
+  .controls{
+    margin-top:14px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .control-btn{
+    padding:12px 16px;
+    background:#131c2e;
+    border-radius:10px;
+    border:1px solid var(--border);
+    cursor:pointer;
+    font-size:15px;
+    transition:0.25s;
+  }
+
+  .control-btn:hover{
+    background:var(--accent);
+  }
+
+  .leave-btn{
+    background:#ff3b3b !important;
+  }
+
+  /* RIGHT — CHAT / Q&A / PARTICIPANTS */
+  .side{
+    flex:1.2;
+    margin:20px 20px 20px 0;
+    background:var(--card);
+    border-radius:16px;
+    border:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  .side-tabs{
+    display:flex;
+    border-bottom:1px solid var(--border);
+  }
+
+  .tab{
+    flex:1;
+    text-align:center;
+    padding:12px;
+    cursor:pointer;
+    font-size:14px;
+    border-bottom:3px solid transparent;
+    transition:0.25s;
+  }
+
+  .tab.active{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .panel{
+    flex:1;
+    display:none;
+    overflow-y:auto;
+    padding:15px;
+  }
+
+  .panel.active{
+    display:block;
+  }
+
+  /* CHAT MESSAGES */
+  .chat-msg{
+    background:var(--input);
+    padding:10px 14px;
+    border-radius:10px;
+    margin-bottom:12px;
+    font-size:14px;
+  }
+
+  .chat-footer{
+    border-top:1px solid var(--border);
+    padding:12px;
+    display:flex;
+    gap:10px;
+    background:var(--card);
+  }
+
+  .chat-footer input{
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--input);
+    color:white;
+    outline:none;
+  }
+
+  .send-btn{
+    background:var(--accent);
+    border:none;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* Q&A */
+  .qa-box{
+    margin-bottom:10px;
+    background:#111a2c;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+  }
+
+  .qa-q{
+    font-weight:600;
+    margin-bottom:4px;
+  }
+
+  .qa-a{
+    opacity:0.75;
+    font-size:13px;
+  }
+
+  /* PARTICIPANTS */
+  .participant{
+    background:#111a2c;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .participant img{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    object-fit:cover;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    body{
+      overflow:auto;
+    }
+    .classroom{
+      flex-direction:column;
+      height:auto;
+    }
+    .side{
+      height:400px;
+      margin:0 20px 20px 20px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR INCLUDE -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+
+<section class="classroom">
+
+  <!-- LEFT: VIDEO AREA -->
+  <div class="video-area">
+
+    <div class="class-header">
+      <div class="title">Live Class: Fingerstyle Guitar Basics</div>
+      <div class="teacher-info">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg">
+        <span>Mr. Johnson</span>
+      </div>
+    </div>
+
+    <div class="video-box">🎥 Teacher Video Stream (WebRTC Placeholder)</div>
+
+    <div class="controls">
+      <div class="control-btn">🎤 Mute</div>
+      <div class="control-btn">📷 Camera</div>
+      <div class="control-btn">👥 Participants</div>
+      <div class="control-btn leave-btn">❌ Leave</div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: CHAT | Q&A | PARTICIPANTS -->
+  <div class="side">
+
+    <!-- Tabs -->
+    <div class="side-tabs">
+      <div class="tab active" onclick="openPanel(0)">Chat</div>
+      <div class="tab" onclick="openPanel(1)">Q&A</div>
+      <div class="tab" onclick="openPanel(2)">Participants</div>
+    </div>
+
+    <!-- Panels -->
+
+    <!-- CHAT -->
+    <div class="panel active" id="panel-chat">
+      <div class="chat-msg">@emma: I'm ready sir!</div>
+      <div class="chat-msg">@tolu: Please explain the pattern again 🙏</div>
+      <div class="chat-msg">@jay: This is amazing!</div>
+      <div style="height:20px;"></div>
+    </div>
+
+    <!-- Q&A -->
+    <div class="panel" id="panel-qa">
+      <div class="qa-box">
+        <div class="qa-q">How do I switch from G to D smoothly?</div>
+        <div class="qa-a">Teacher will answer soon...</div>
+      </div>
+      <div class="qa-box">
+        <div class="qa-q">Best finger placement for beginners?</div>
+        <div class="qa-a">Pending...</div>
+      </div>
+    </div>
+
+    <!-- PARTICIPANTS -->
+    <div class="panel" id="panel-participants">
+      <div class="participant">
+        <img src="https://randomuser.me/api/portraits/men/10.jpg">
+        <span>Samuel Strings</span>
+      </div>
+      <div class="participant">
+        <img src="https://randomuser.me/api/portraits/women/11.jpg">
+        <span>Glory Harmony</span>
+      </div>
+      <div class="participant">
+        <img src="https://randomuser.me/api/portraits/men/20.jpg">
+        <span>David Drums</span>
+      </div>
+    </div>
+
+    <!-- Chat input -->
+    <div class="chat-footer">
+      <input type="text" placeholder="Type your message...">
+      <button class="send-btn">Send</button>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+function openPanel(index){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active', i===index);
+  });
+  document.querySelectorAll('.panel').forEach((p,i)=>{
+    p.classList.toggle('active', i===index);
+  });
+}
+</script>
+
+</body>
+</html>

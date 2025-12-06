@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Send Media</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --input:#131c2e;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    padding:20px;
+    max-width:600px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:20px;
+  }
+
+  .upload-box{
+    background:var(--card);
+    border-radius:16px;
+    padding:25px;
+    text-align:center;
+    border:1px solid var(--border);
+  }
+
+  .upload-area{
+    padding:30px;
+    border:2px dashed var(--border);
+    border-radius:14px;
+    cursor:pointer;
+    transition:0.25s;
+    opacity:0.8;
+  }
+
+  .upload-area:hover{
+    opacity:1;
+    border-color:var(--accent);
+  }
+
+  input[type="file"]{
+    margin-top:16px;
+    width:100%;
+    color:white;
+  }
+
+  .preview{
+    margin-top:20px;
+    background:var(--input);
+    padding:14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    text-align:left;
+    font-size:14px;
+    opacity:0.85;
+  }
+
+  .btn{
+    margin-top:25px;
+    padding:14px 28px;
+    background:var(--accent);
+    border-radius:12px;
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.2s;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:700px){
+    h1{ font-size:24px; }
+    .upload-area{ padding:22px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(h=>navbar.innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Send Media</h1>
+
+  <div class="upload-box">
+
+    <div class="upload-area">
+      Tap to upload a photo, video, or audio file
+    </div>
+
+    <input type="file" accept="image/*,video/*,audio/*">
+
+    <div class="preview">
+      Selected file preview will appear here.
+    </div>
+
+    <a href="#" class="btn">Send</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

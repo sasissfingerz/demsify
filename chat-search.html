@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Search Messages</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    padding:22px;
+    max-width:900px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  h1{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:18px;
+  }
+
+  .search-box{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:white;
+    outline:none;
+    margin-bottom:25px;
+    font-size:15px;
+  }
+
+  .result{
+    background:var(--card);
+    padding:16px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.08);
+    margin-bottom:14px;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .result:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+
+  .name{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .msg{
+    font-size:14px;
+    opacity:0.75;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+.then(r => r.text())
+.then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Search Messages</h1>
+
+  <input class="search-box" placeholder="Search by name or keyword...">
+
+  <div class="result">
+    <div class="name">@tolu</div>
+    <div class="msg">“Please explain the pattern again 🙏”</div>
+  </div>
+
+  <div class="result">
+    <div class="name">@emma</div>
+    <div class="msg">“I'm ready sir!”</div>
+  </div>
+
+  <div class="result">
+    <div class="name">@jay</div>
+    <div class="msg">“This is amazing!”</div>
+  </div>
+
+</div>
+
+</body>
+</html>

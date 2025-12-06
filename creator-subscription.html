@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Creator Subscription</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+    --input:#131c2e;
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:800px;
+    padding:20px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:8px;
+  }
+
+  p{
+    opacity:0.75;
+    margin-bottom:25px;
+    line-height:1.5;
+  }
+
+  .plan{
+    background:var(--card);
+    padding:22px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    margin-bottom:22px;
+  }
+
+  .plan-title{
+    font-size:20px;
+    font-weight:700;
+  }
+
+  .price{
+    font-size:28px;
+    color:var(--accent);
+    font-weight:900;
+    margin:12px 0 18px 0;
+  }
+
+  ul{
+    opacity:0.85;
+    padding-left:20px;
+    margin:0 0 12px 0;
+    line-height:1.5;
+  }
+
+  li{
+    margin-bottom:6px;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:14px 28px;
+    background:var(--accent);
+    border-radius:12px;
+    color:white;
+    font-weight:700;
+    font-size:15px;
+    text-decoration:none;
+    margin-top:8px;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(h=>navbar.innerHTML=h);
+</script>
+
+<div class="wrap">
+
+  <h1>Subscribe to @inaMusic</h1>
+  <p>Get access to exclusive lessons, private videos, weekly Q&A sessions, and premium creator-only content.</p>
+
+  <div class="plan">
+    <div class="plan-title">Monthly Subscription</div>
+    <div class="price">₦1,500 / month</div>
+
+    <ul>
+      <li>Exclusive weekly lessons</li>
+      <li>Private livestream sessions</li>
+      <li>Early access to new videos</li>
+      <li>Direct chat priority</li>
+    </ul>
+
+    <a href="payment-success.html" class="btn">Subscribe</a>
+  </div>
+
+</div>
+
+</body>
+</html>

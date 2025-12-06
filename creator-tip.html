@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Support Creator</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --input:#131c2e;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+    text-align:center;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:6px;
+  }
+
+  p{
+    opacity:0.75;
+    margin-bottom:25px;
+    line-height:1.5;
+  }
+
+  .amount-box{
+    background:var(--card);
+    padding:22px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    text-align:left;
+    margin-bottom:20px;
+  }
+
+  label{
+    font-size:14px;
+    opacity:0.8;
+  }
+
+  input{
+    width:100%;
+    padding:14px;
+    background:var(--input);
+    border-radius:10px;
+    border:1px solid var(--border);
+    color:white;
+    margin-top:10px;
+    outline:none;
+    font-size:16px;
+  }
+
+  .btn{
+    display:block;
+    width:100%;
+    padding:15px;
+    background:var(--accent);
+    border-radius:12px;
+    font-weight:700;
+    color:white;
+    text-decoration:none;
+    margin-top:10px;
+    font-size:16px;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(h=>navbar.innerHTML=h);
+</script>
+
+<div class="wrap">
+
+  <h1>Support @inaMusic ❤️</h1>
+  <p>Send a small tip to show appreciation for their effort and creativity.</p>
+
+  <div class="amount-box">
+    <label>Enter Amount (₦)</label>
+    <input type="number" placeholder="500">
+  </div>
+
+  <a href="payment-success.html" class="btn">Send Tip</a>
+
+</div>
+
+</body>
+</html>

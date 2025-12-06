@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Maintenance Mode</title>
+
+<style>
+  body{
+    margin:0;
+    background:#0f1724;
+    color:white;
+    font-family:Inter, system-ui;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+  }
+
+  h1{
+    font-size:36px;
+    font-weight:900;
+    color:#ff6b00;
+    margin-bottom:10px;
+  }
+
+  p{opacity:0.75;font-size:16px;max-width:600px;}
+
+  .loader{
+    width:50px;height:50px;
+    border-radius:50%;
+    border:5px solid rgba(255,255,255,0.1);
+    border-top-color:#ff6b00;
+    animation:spin 1s linear infinite;
+    margin-top:24px;
+  }
+
+  @keyframes spin{
+    to{transform:rotate(360deg);}
+  }
+</style>
+</head>
+
+<body>
+
+<h1>We’ll be right back!</h1>
+<p>Demsify is undergoing scheduled maintenance.  
+Please check back in a few minutes.</p>
+
+<div class="loader"></div>
+
+</body>
+</html>

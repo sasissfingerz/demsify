@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Identity Verification</title>
+
+<style>
+  body{
+    background:#0f1724;
+    color:white;
+    font-family:Inter;
+    margin:0;
+    text-align:center;
+  }
+
+  .wrap{
+    margin-top:110px;
+    padding:20px;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+  }
+
+  p{
+    opacity:0.7;
+    max-width:450px;
+    margin:auto;
+    margin-top:10px;
+    margin-bottom:25px;
+  }
+
+  .form{
+    max-width:450px;
+    margin:auto;
+    text-align:left;
+  }
+
+  label{
+    font-size:14px;
+    opacity:0.8;
+  }
+
+  input{
+    width:100%;
+    padding:12px;
+    background:#0b1120;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
+    color:white;
+    margin-top:5px;
+    margin-bottom:18px;
+  }
+
+  .btn{
+    width:100%;
+    padding:14px;
+    background:#ff6b00;
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    border-radius:12px;
+    display:block;
+    text-align:center;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <h1>Identity Verification</h1>
+
+  <p>Upload a valid government-issued ID to verify your account.</p>
+
+  <div class="form">
+
+    <label>Full Name</label>
+    <input type="text" placeholder="Your full legal name">
+
+    <label>Select ID Type</label>
+    <input list="idtypes" placeholder="NIN, Voter's Card, License">
+    <datalist id="idtypes">
+      <option value="National ID (NIN)">
+      <option value="Voter's Card">
+      <option value="Driver’s License">
+      <option value="International Passport">
+    </datalist>
+
+    <label>Upload ID Image</label>
+    <input type="file">
+
+    <a href="verify-complete.html" class="btn">Submit</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

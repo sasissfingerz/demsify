@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Resource Library</title>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1120;
+      --accent:#ff6b00;
+      --border:rgba(255,255,255,0.06);
+    }
+
+    body{
+      background:var(--bg);
+      color:white;
+      font-family:Inter, system-ui, Arial;
+      margin:0;
+      padding:0;
+    }
+
+    /* MAIN WRAPPER */
+    .library{
+      margin-top:120px;
+      padding:20px 40px;
+      max-width:1300px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    .library h1{
+      font-size:36px;
+      font-weight:800;
+      margin-bottom:25px;
+    }
+
+    /* GRID */
+    .resource-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+      gap:28px;
+    }
+
+    /* CARD */
+    .resource-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:20px;
+      transition:0.25s;
+    }
+
+    .resource-card:hover{
+      border-color:var(--accent);
+      transform:translateY(-6px);
+    }
+
+    /* Icon Circle */
+    .icon-box{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:#131c2e;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:26px;
+      margin-bottom:16px;
+      color:var(--accent);
+    }
+
+    .resource-title{
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+
+    .resource-info{
+      font-size:14px;
+      opacity:0.75;
+      margin-bottom:12px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:5px 10px;
+      background:rgba(255,255,255,0.08);
+      font-size:12px;
+      border-radius:6px;
+      margin-bottom:14px;
+    }
+
+    .download-btn{
+      display:inline-block;
+      padding:10px 16px;
+      background:var(--accent);
+      border-radius:10px;
+      color:white;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:600;
+      transition:0.2s;
+    }
+
+    .download-btn:hover{
+      opacity:0.85;
+    }
+
+    @media(max-width:700px){
+      .library{
+        padding:20px;
+      }
+      .library h1{
+        font-size:28px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR INCLUDE -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="library">
+  <h1>Resource Library</h1>
+
+  <div class="resource-grid">
+
+    <!-- RESOURCE 1 -->
+    <div class="resource-card">
+      <div class="icon-box">📄</div>
+      <div class="resource-title">Beginner Guitar Chord Chart</div>
+      <div class="resource-info">PDF • 2 Pages</div>
+      <div class="tag">Guitar</div><br>
+      <a href="#" class="download-btn">Download</a>
+    </div>
+
+    <!-- RESOURCE 2 -->
+    <div class="resource-card">
+      <div class="icon-box">🎵</div>
+      <div class="resource-title">Vocal Warm-Up Exercises</div>
+      <div class="resource-info">MP3 • 4 Tracks</div>
+      <div class="tag">Vocals</div><br>
+      <a href="#" class="download-btn">Download</a>
+    </div>
+
+    <!-- RESOURCE 3 -->
+    <div class="resource-card">
+      <div class="icon-box">📘</div>
+      <div class="resource-title">Music Theory Essentials</div>
+      <div class="resource-info">PDF • 1.2 MB</div>
+      <div class="tag">Theory</div><br>
+      <a href="#" class="download-btn">Download</a>
+    </div>
+
+    <!-- RESOURCE 4 -->
+    <div class="resource-card">
+      <div class="icon-box">🥁</div>
+      <div class="resource-title">Drum Rudiments Guide</div>
+      <div class="resource-info">PDF • 6 Pages</div>
+      <div class="tag">Drums</div><br>
+      <a href="#" class="download-btn">Download</a>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

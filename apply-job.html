@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Apply for Job</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --input:#131c2e;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .apply-wrapper{
+    margin-top:120px;
+    max-width:900px;
+    padding:20px 25px;
+    margin:auto;
+  }
+
+  /* Header */
+  .job-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+  }
+
+  .job-header img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+  }
+
+  h1{
+    font-size:28px;
+    font-weight:800;
+    margin:0;
+  }
+
+  .sub{
+    opacity:0.75;
+    font-size:15px;
+    margin-top:4px;
+  }
+
+  /* Apply card */
+  .apply-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:16px;
+    border:1px solid var(--border);
+  }
+
+  .field{
+    margin-bottom:20px;
+  }
+
+  label{
+    display:block;
+    font-size:14px;
+    opacity:0.78;
+    margin-bottom:6px;
+  }
+
+  input, textarea, select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--input);
+    color:white;
+    font-size:14px;
+    outline:none;
+  }
+
+  textarea{
+    height:130px;
+    resize:none;
+  }
+
+  /* File Upload */
+  .file-box{
+    background:#131c2e;
+    border:1px dashed rgba(255,255,255,0.25);
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    font-size:14px;
+    opacity:0.85;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .file-box:hover{
+    border-color:var(--accent);
+    opacity:1;
+  }
+
+  /* Terms */
+  .terms{
+    margin-top:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    opacity:0.78;
+  }
+
+  .terms input{
+    width:16px;
+    height:16px;
+    cursor:pointer;
+  }
+
+  /* Button */
+  .btn{
+    width:100%;
+    padding:14px;
+    background:var(--accent);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:20px;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:700px){
+    .apply-wrapper{padding:15px;}
+    h1{font-size:24px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="apply-wrapper">
+
+  <!-- HEADER -->
+  <div class="job-header">
+    <img src="https://randomuser.me/api/portraits/men/42.jpg">
+    <div>
+      <h1>Apply for Live Band Guitarist</h1>
+      <div class="sub">Lagos Music Lounge • Victoria Island</div>
+    </div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="apply-card">
+
+    <div class="field">
+      <label>Your Full Name</label>
+      <input type="text" placeholder="e.g. Samuel Johnson">
+    </div>
+
+    <div class="field">
+      <label>Experience Level</label>
+      <select>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+        <option>Professional</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Short Introduction</label>
+      <textarea placeholder="Tell the employer about your skills, experience, and background."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Sample Video Link (YouTube / Drive)</label>
+      <input type="text" placeholder="https://youtube.com/...">
+    </div>
+
+    <div class="field">
+      <label>Phone Number (WhatsApp)</label>
+      <input type="text" placeholder="08123456789">
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <input type="text" placeholder="Your location">
+    </div>
+
+    <div class="field">
+      <label>Upload Resume (Optional)</label>
+      <div class="file-box">Click to upload or drag file here</div>
+    </div>
+
+    <div class="terms">
+      <input type="checkbox">
+      <span>I confirm all information supplied is accurate.</span>
+    </div>
+
+    <button class="btn">Submit Application</button>
+
+  </div>
+
+</section>
+
+</body>
+</html>

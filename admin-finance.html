@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify Admin — Finance Dashboard</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    color:white;
+    opacity:0.85;
+    display:block;
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    margin-bottom:6px;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN CONTENT */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:25px;
+  }
+
+  /* Stats Cards */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:20px;
+  }
+
+  .card{
+    background:var(--card);
+    padding:20px;
+    border-radius:14px;
+    border:1px solid var(--border);
+  }
+
+  .card-title{
+    font-size:14px;
+    opacity:0.7;
+  }
+
+  .card-value{
+    font-size:28px;
+    font-weight:800;
+    margin-top:5px;
+    color:var(--accent);
+  }
+
+  h2{
+    margin-top:35px;
+    margin-bottom:15px;
+    font-size:22px;
+    font-weight:800;
+  }
+
+  /* Chart Box */
+  .chart{
+    height:220px;
+    background:#111a2f;
+    border-radius:14px;
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:30px;
+    color:rgba(255,255,255,0.4);
+  }
+
+  /* Table */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border-radius:14px;
+    overflow:hidden;
+  }
+
+  th, td{
+    padding:14px;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+  }
+
+  th{
+    background:#111a2f;
+    font-size:14px;
+    text-align:left;
+  }
+
+  tr:hover td{
+    background:#131c2e;
+  }
+
+  @media(max-width:800px){
+    .sidebar{
+      display:none;
+    }
+    .main{
+      margin-left:0;
+      padding:20px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="#" class="side-link">All Users</a>
+  <a href="#" class="side-link">Teachers</a>
+  <a href="#" class="side-link">Musicians</a>
+  <a href="#" class="side-link">Videos</a>
+  <a href="#" class="side-link">Jobs</a>
+  <a href="#" class="side-link">Classes</a>
+  <a href="#" class="side-link">Marketplace</a>
+  <a href="admin-finance.html" class="side-link">Finance</a>
+  <a href="#" class="side-link">Reports / Flagged</a>
+  <a href="#" class="side-link">Settings</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="main">
+
+  <h1>Finance Dashboard</h1>
+
+  <!-- STAT CARDS -->
+  <div class="stats">
+    <div class="card">
+      <div class="card-title">Total Revenue</div>
+      <div class="card-value">₦452,000</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Subscriptions</div>
+      <div class="card-value">₦210,000</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Paid Lessons</div>
+      <div class="card-value">₦150,000</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tips Received</div>
+      <div class="card-value">₦92,000</div>
+    </div>
+  </div>
+
+  <!-- MONTHLY CHART -->
+  <h2>Monthly Revenue</h2>
+  <div class="chart">Revenue Chart Placeholder</div>
+
+  <!-- ALL PAYMENTS -->
+  <h2>Recent Payments</h2>
+  <table>
+    <tr>
+      <th>User</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Date</th>
+    </tr>
+
+    <tr>
+      <td>@kingsax</td>
+      <td>Subscription</td>
+      <td>₦1,500</td>
+      <td>Today</td>
+    </tr>
+
+    <tr>
+      <td>@toluVoice</td>
+      <td>Paid Lesson</td>
+      <td>₦1,000</td>
+      <td>Today</td>
+    </tr>
+
+    <tr>
+      <td>@beatgod</td>
+      <td>Tip</td>
+      <td>₦3,000</td>
+      <td>Yesterday</td>
+    </tr>
+
+    <tr>
+      <td>@guitarman</td>
+      <td>Subscription</td>
+      <td>₦1,500</td>
+      <td>Nov 21</td>
+    </tr>
+
+  </table>
+
+</section>
+
+</body>
+</html>

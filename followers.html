@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Followers</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrapper{
+    margin-top:110px;
+    max-width:900px;
+    padding:20px 30px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:24px;
+  }
+
+  .user-card{
+    background:var(--card);
+    padding:16px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:16px;
+    transition:0.25s;
+  }
+
+  .user-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+
+  .user-img{
+    width:60px;
+    height:60px;
+    border-radius:12px;
+    object-fit:cover;
+  }
+
+  .user-info{
+    flex:1;
+  }
+
+  .name{
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .skill{
+    font-size:13px;
+    opacity:0.75;
+    margin-top:4px;
+  }
+
+  .btn{
+    padding:10px 16px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+
+  @media(max-width:700px){
+    .wrapper{padding:20px;}
+  }
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(html => navbar.innerHTML = html);
+</script>
+
+<section class="wrapper">
+
+  <h1>Your Followers</h1>
+
+  <!-- User 1 -->
+  <div class="user-card">
+    <img src="https://randomuser.me/api/portraits/men/24.jpg" class="user-img">
+    <div class="user-info">
+      <div class="name">David Strings</div>
+      <div class="skill">Guitarist</div>
+    </div>
+    <a href="profile.html" class="btn">View</a>
+  </div>
+
+  <!-- User 2 -->
+  <div class="user-card">
+    <img src="https://randomuser.me/api/portraits/women/12.jpg" class="user-img">
+    <div class="user-info">
+      <div class="name">Nancy Vibes</div>
+      <div class="skill">Vocalist</div>
+    </div>
+    <a href="profile.html" class="btn">View</a>
+  </div>
+
+  <!-- User 3 -->
+  <div class="user-card">
+    <img src="https://randomuser.me/api/portraits/men/55.jpg" class="user-img">
+    <div class="user-info">
+      <div class="name">Mr. Olu</div>
+      <div class="skill">Keyboardist</div>
+    </div>
+    <a href="profile.html" class="btn">View</a>
+  </div>
+
+</section>
+
+</body>
+</html>

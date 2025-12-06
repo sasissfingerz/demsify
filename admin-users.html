@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Admin Users</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+    display:flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:230px;
+    background:#0b1120;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    border-right:1px solid var(--border);
+  }
+
+  .side-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--accent);
+    margin-bottom:25px;
+  }
+
+  .side-link{
+    padding:12px 0;
+    display:block;
+    color:white;
+    opacity:0.85;
+    margin-bottom:6px;
+    border-bottom:1px solid var(--border);
+    text-decoration:none;
+  }
+
+  .side-link:hover{
+    opacity:1;
+    color:var(--accent);
+  }
+
+  /* MAIN */
+  .main{
+    margin-left:230px;
+    padding:30px;
+    width:100%;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:20px;
+  }
+
+  /* SEARCH BAR */
+  .search{
+    background:var(--card);
+    padding:12px 16px;
+    border-radius:12px;
+    margin-bottom:20px;
+    border:1px solid var(--border);
+  }
+
+  .search input{
+    width:100%;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:white;
+    font-size:14px;
+  }
+
+  /* TABLE */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+  }
+
+  th, td{
+    padding:14px;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+  }
+
+  th{
+    background:#111a2f;
+    opacity:0.8;
+    text-align:left;
+  }
+
+  tr:hover td{
+    background:#131c2e;
+  }
+
+  /* BADGES */
+  .role{
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:700;
+    display:inline-block;
+  }
+
+  .musician{ background:#1a3450; }
+  .teacher{ background:#503f1a; }
+  .admin{ background:#3a1a50; }
+
+  .status{
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:700;
+  }
+
+  .active{ background:#003d20; }
+  .blocked{ background:#680000; }
+  .suspended{ background:#665000; }
+
+  /* BUTTON */
+  .btn{
+    padding:8px 14px;
+    background:var(--accent);
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+  }
+
+  @media(max-width:800px){
+    .sidebar{display:none;}
+    .main{margin-left:0;}
+    th, td{font-size:12px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="side-title">Admin</div>
+
+  <a href="admin-dashboard.html" class="side-link">Dashboard</a>
+  <a href="admin-users.html" class="side-link">All Users</a>
+  <a href="admin-videos.html" class="side-link">Videos</a>
+  <a href="admin-jobs.html" class="side-link">Jobs</a>
+  <a href="admin-classes.html" class="side-link">Classes</a>
+  <a href="admin-marketplace.html" class="side-link">Marketplace</a>
+  <a href="admin-reports.html" class="side-link">Reports</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="main">
+
+  <h1>All Users</h1>
+
+  <!-- SEARCH BAR -->
+  <div class="search">
+    <input type="text" placeholder="Search users by name, email or role...">
+  </div>
+
+  <!-- USER TABLE -->
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <!-- User 1 -->
+    <tr>
+      <td>Emma Johnson</td>
+      <td>emma@example.com</td>
+      <td><span class="role musician">Musician</span></td>
+      <td><span class="status active">Active</span></td>
+      <td><a href="admin-user-details.html" class="btn">Manage</a></td>
+    </tr>
+
+    <!-- User 2 -->
+    <tr>
+      <td>Coach Adunni</td>
+      <td>adunni@example.com</td>
+      <td><span class="role teacher">Teacher</span></td>
+      <td><span class="status active">Active</span></td>
+      <td><a href="admin-user-details.html" class="btn">Manage</a></td>
+    </tr>
+
+    <!-- User 3 -->
+    <tr>
+      <td>Samuel Strings</td>
+      <td>strings@example.com</td>
+      <td><span class="role musician">Musician</span></td>
+      <td><span class="status blocked">Blocked</span></td>
+      <td><a href="admin-user-details.html" class="btn">Manage</a></td>
+    </tr>
+
+  </table>
+
+</section>
+
+</body>
+</html>

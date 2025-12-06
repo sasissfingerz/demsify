@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Interests</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:140px; /* space for navbar */
+    text-align:center;
+    padding:20px;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:8px;
+  }
+
+  p{
+    opacity:0.75;
+    margin-bottom:25px;
+  }
+
+  .interest-grid{
+    max-width:900px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
+    gap:15px;
+  }
+
+  .interest{
+    padding:18px;
+    background:var(--card);
+    border-radius:12px;
+    border:1px solid var(--border);
+    font-size:14px;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  .interest:hover{
+    transform:translateY(-5px);
+    border-color:var(--accent);
+  }
+
+  .interest.active{
+    border-color:var(--accent);
+    background:#131c2e;
+  }
+
+  .btn{
+    margin-top:35px;
+    padding:14px 28px;
+    background:var(--accent);
+    font-weight:700;
+    color:white;
+    border-radius:12px;
+    text-decoration:none;
+    display:inline-block;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => (document.getElementById("navbar").innerHTML = html));
+</script>
+
+<div class="wrap">
+
+  <h1>Select Your Interests</h1>
+  <p>Pick at least 3 to personalize your experience.</p>
+
+  <div class="interest-grid" id="grid">
+    <div class="interest">Guitar</div>
+    <div class="interest">Piano</div>
+    <div class="interest">Drums</div>
+    <div class="interest">Bass Guitar</div>
+    <div class="interest">Vocal Training</div>
+    <div class="interest">Music Production</div>
+    <div class="interest">Choir Training</div>
+    <div class="interest">Band Performance</div>
+    <div class="interest">Theory Lessons</div>
+    <div class="interest">Sound Engineering</div>
+  </div>
+
+  <a href="#" id="continueBtn" class="btn">Continue</a>
+
+</div>
+
+<script>
+const items = document.querySelectorAll(".interest");
+const continueBtn = document.getElementById("continueBtn");
+
+items.forEach(i => {
+  i.addEventListener("click", () => {
+    i.classList.toggle("active");
+  });
+});
+
+continueBtn.addEventListener("click", e => {
+  const selected = document.querySelectorAll(".interest.active").length;
+
+  if(selected < 3){
+    alert("Please select at least 3 interests to continue.");
+    e.preventDefault();
+  } else {
+    window.location.href = "onboarding-location.html";
+  }
+});
+</script>
+
+</body>
+</html>

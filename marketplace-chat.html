@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Chat Seller</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .chat-wrap{
+    margin-top:120px;
+    max-width:900px;
+    padding:20px;
+    margin-left:auto;
+    margin-right:auto;
+    display:flex;
+    flex-direction:column;
+    height:calc(100vh - 120px);
+  }
+
+  /* Header */
+  .chat-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding-bottom:15px;
+    border-bottom:1px solid var(--border);
+  }
+
+  .chat-header img{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+  }
+
+  .chat-header .name{
+    font-size:17px;
+    font-weight:700;
+  }
+
+  .chat-header .sub{
+    font-size:13px;
+    opacity:0.7;
+  }
+
+  /* Messages Area */
+  .messages{
+    flex:1;
+    margin-top:20px;
+    overflow-y:auto;
+    padding-right:5px;
+  }
+
+  .msg{
+    max-width:70%;
+    padding:10px 14px;
+    border-radius:14px;
+    margin-bottom:12px;
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  .sent{
+    background:var(--accent);
+    color:white;
+    margin-left:auto;
+    border-bottom-right-radius:2px;
+  }
+
+  .received{
+    background:var(--input);
+    border-bottom-left-radius:2px;
+  }
+
+  /* Input */
+  .chat-input{
+    display:flex;
+    gap:10px;
+    padding-top:15px;
+    border-top:1px solid var(--border);
+  }
+
+  .chat-input input{
+    flex:1;
+    background:var(--input);
+    border-radius:12px;
+    border:1px solid var(--border);
+    padding:12px;
+    color:white;
+    font-size:14px;
+    outline:none;
+  }
+
+  .send-btn{
+    background:var(--accent);
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:700;
+    color:white;
+    cursor:pointer;
+  }
+
+  .send-btn:hover{opacity:0.85;}
+
+  @media(max-width:700px){
+    .chat-wrap{padding:15px;}
+    .msg{max-width:85%;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<section class="chat-wrap">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <img src="https://randomuser.me/api/portraits/men/22.jpg">
+    <div>
+      <div class="name">John Samuel</div>
+      <div class="sub">Seller • Online</div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="messages" id="messagesBox">
+
+    <div class="msg received">
+      Hello! The guitar is still available.
+    </div>
+
+    <div class="msg sent">
+      Nice, is it still in good condition?
+    </div>
+
+    <div class="msg received">
+      Yes, very clean. No cracks, good sound.
+    </div>
+
+    <div class="msg sent">
+      Great, can we meet tomorrow?
+    </div>
+
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input">
+    <input type="text" placeholder="Type your message...">
+    <button class="send-btn">Send</button>
+  </div>
+
+</section>
+
+<script>
+// Auto-scroll to last message
+const box = document.getElementById("messagesBox");
+box.scrollTop = box.scrollHeight;
+</script>
+
+</body>
+</html>

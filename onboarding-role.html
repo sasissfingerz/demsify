@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Choose Role</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    font-family:Inter;
+    margin:0;
+    padding:0;
+    text-align:center;
+  }
+
+  .wrap{
+    margin-top:150px; /* space for navbar */
+    padding:20px;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:25px;
+  }
+
+  .roles{
+    max-width:800px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
+    gap:20px;
+  }
+
+  .role-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    cursor:pointer;
+    transition:0.25s;
+    font-size:15px;
+    font-weight:600;
+  }
+
+  .role-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--accent);
+    background:#131c2e;
+  }
+
+  .role-card.active{
+    border-color:var(--accent);
+    background:#131c2e;
+    color:var(--accent);
+  }
+
+  .btn{
+    margin-top:35px;
+    padding:14px 28px;
+    background:var(--accent);
+    color:white;
+    font-weight:700;
+    border-radius:12px;
+    text-decoration:none;
+    display:inline-block;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html").then(r=>r.text()).then(h=>navbar.innerHTML=h);
+</script>
+
+<div class="wrap">
+
+  <h1>Select Your Role</h1>
+
+  <div class="roles" id="roleList">
+    <div class="role-card">Musician</div>
+    <div class="role-card">Music Teacher</div>
+    <div class="role-card">Student / Beginner</div>
+    <div class="role-card">Employer / Recruiter</div>
+  </div>
+
+  <a href="#" id="continueBtn" class="btn">Continue</a>
+
+</div>
+
+<script>
+let selectedRole = null;
+
+document.querySelectorAll(".role-card").forEach(card => {
+  card.addEventListener("click", () => {
+
+    document.querySelectorAll(".role-card")
+      .forEach(c => c.classList.remove("active"));
+
+    card.classList.add("active");
+    selectedRole = card.textContent.trim();
+  });
+});
+
+document.getElementById("continueBtn").addEventListener("click", e => {
+  if(!selectedRole){
+    alert("Please select your role before continuing.");
+    e.preventDefault();
+    return;
+  }
+
+  // continue
+  window.location.href = "onboarding-interests.html";
+});
+</script>
+
+</body>
+</html>

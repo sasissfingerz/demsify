@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Saved Items</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:85px;
+    max-width:1050px;
+    padding:20px 30px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:5px;
+  }
+
+  .sub{
+    opacity:0.75;
+    margin-bottom:25px;
+  }
+
+  /* REMOVE ALL BUTTON */
+  .remove-all{
+    padding:10px 18px;
+    background:transparent;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.25);
+    color:white;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:18px;
+    cursor:pointer;
+  }
+  .remove-all:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* TABS */
+  .tabs{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    margin-bottom:25px;
+  }
+
+  .tab{
+    padding:10px 16px;
+    background:#131c2e;
+    border-radius:10px;
+    border:1px solid var(--border);
+    white-space:nowrap;
+    cursor:pointer;
+    font-size:14px;
+    opacity:0.85;
+    transition:0.25s;
+  }
+
+  .tab:hover{
+    opacity:1;
+    border-color:var(--accent);
+  }
+
+  .tab.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    opacity:1;
+  }
+
+  /* GRID */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+    gap:20px;
+    min-height:150px;
+  }
+
+  /* CARD */
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    border:1px solid var(--border);
+    padding:14px;
+    transition:0.25s;
+    animation:fadeCard 0.5s ease;
+  }
+
+  @keyframes fadeCard{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+  }
+
+  .thumb{
+    width:100%;
+    height:150px;
+    border-radius:10px;
+    object-fit:cover;
+    margin-bottom:10px;
+  }
+
+  .title{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .type{
+    opacity:0.65;
+    font-size:13px;
+    margin-bottom:10px;
+  }
+
+  .remove-btn{
+    padding:8px 14px;
+    background:transparent;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.3);
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+  }
+
+  .remove-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* EMPTY STATE */
+  .empty{
+    text-align:center;
+    opacity:0.6;
+    font-size:16px;
+    grid-column:1 / -1;
+    margin-top:40px;
+  }
+
+  @media(max-width:700px){
+    .wrap{padding:20px;}
+    h1{font-size:28px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r=>r.text())
+  .then(html => (document.getElementById("navbar").innerHTML = html));
+</script>
+
+<section class="wrap">
+
+  <h1>Saved Items</h1>
+  <div class="sub">All your bookmarked content in one place.</div>
+
+  <button class="remove-all" onclick="removeAllSaved()">Remove All Saved Items</button>
+
+  <!-- FILTER TABS -->
+  <div class="tabs">
+    <div class="tab active" data-filter="all">All</div>
+    <div class="tab" data-filter="video">Videos</div>
+    <div class="tab" data-filter="class">Classes</div>
+    <div class="tab" data-filter="job">Jobs</div>
+    <div class="tab" data-filter="market">Marketplace</div>
+    <div class="tab" data-filter="resource">Resources</div>
+    <div class="tab" data-filter="profile">Profiles</div>
+  </div>
+
+  <!-- RESULTS GRID -->
+  <div class="grid" id="grid">
+
+    <!-- Saved Video -->
+    <div class="card" data-type="video">
+      <img src="https://i.ytimg.com/vi/ktvTqknDobU/maxresdefault.jpg" class="thumb">
+      <div class="title">Guitar Warm-up Routine</div>
+      <div class="type">Video Lesson</div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <!-- Saved Class -->
+    <div class="card" data-type="class">
+      <img src="https://i.ytimg.com/vi/8UVNT4wvIGY/maxresdefault.jpg" class="thumb">
+      <div class="title">Beginner Vocal Class</div>
+      <div class="type">Live Class</div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <!-- Saved Job -->
+    <div class="card" data-type="job">
+      <img src="https://i.ytimg.com/vi/mW6G3nh5iYU/maxresdefault.jpg" class="thumb">
+      <div class="title">Live Band Guitarist</div>
+      <div class="type">Job</div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <!-- Saved Marketplace -->
+    <div class="card" data-type="market">
+      <img src="https://i.ytimg.com/vi/2Vv-BfVoq4g/maxresdefault.jpg" class="thumb">
+      <div class="title">Studio Microphone</div>
+      <div class="type">Marketplace</div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <!-- Saved Resource -->
+    <div class="card" data-type="resource">
+      <img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" class="thumb">
+      <div class="title">Music Theory PDF</div>
+      <div class="type">Resource</div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <!-- Saved Profile -->
+    <div class="card" data-type="profile">
+      <img src="https://randomuser.me/api/portraits/men/14.jpg" class="thumb">
+      <div class="title">Pastor Praise</div>
+      <div class="type">Musician Profile</div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+  </div>
+
+  <div class="empty" id="emptyState" style="display:none;">
+    No saved items found for this category.
+  </div>
+
+</section>
+
+<script>
+/* ------- FILTERING LOGIC ------- */
+const tabs = document.querySelectorAll(".tab");
+const cards = document.querySelectorAll(".card");
+const emptyState = document.getElementById("emptyState");
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    
+    // activate tab
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+
+    const filter = tab.dataset.filter;
+    let visible = 0;
+
+    cards.forEach(card => {
+      if(filter === "all" || card.dataset.type === filter){
+        card.style.display = "block";
+        visible++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    emptyState.style.display = visible === 0 ? "block" : "none";
+  });
+});
+
+/* ------- REMOVE SINGLE ITEM ------- */
+function removeItem(btn){
+  btn.parentElement.remove();
+}
+
+/* ------- REMOVE ALL ITEMS ------- */
+function removeAllSaved(){
+  document.getElementById("grid").innerHTML = "";
+  emptyState.style.display = "block";
+}
+</script>
+
+</body>
+</html>

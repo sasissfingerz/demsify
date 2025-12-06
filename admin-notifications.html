@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify Admin — Notifications</title>
+
+<style>
+  body{
+    background:#0f1724;
+    color:white;
+    margin:0;
+    font-family:Inter;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:1000px;
+    padding:20px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:20px;
+  }
+
+  table{
+    width:100%;
+    background:#0b1120;
+    border-radius:14px;
+    border-collapse:collapse;
+    overflow:hidden;
+  }
+
+  th, td{
+    padding:14px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+
+  th{
+    background:#111a2f;
+    text-align:left;
+    font-size:14px;
+  }
+
+  tr:hover td{
+    background:#131c2e;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script>
+fetch("admin-navbar.html")
+  .then(r => r.text())
+  .then(h => document.getElementById("navbar").innerHTML = h);
+</script>
+
+<div class="wrap">
+
+  <h1>Platform Notifications Log</h1>
+
+  <table>
+    <tr>
+      <th>User</th>
+      <th>Type</th>
+      <th>Message</th>
+      <th>Time</th>
+    </tr>
+
+    <tr>
+      <td>@toluVoice</td>
+      <td>Message</td>
+      <td>Sent message to @jaymusic</td>
+      <td>2m ago</td>
+    </tr>
+
+    <tr>
+      <td>@jaymusic</td>
+      <td>Follower</td>
+      <td>Followed @emmaKeys</td>
+      <td>1h ago</td>
+    </tr>
+
+    <tr>
+      <td>@producerK</td>
+      <td>Payment</td>
+      <td>Received ₦3000 tip</td>
+      <td>Today</td>
+    </tr>
+
+    <tr>
+      <td>@guitarman</td>
+      <td>Class</td>
+      <td>Joined live class “Guitar Basics”</td>
+      <td>Today</td>
+    </tr>
+
+  </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Notifications Center</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.08);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:110px;
+    max-width:800px;
+    padding:20px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:10px;
+  }
+
+  /* FILTERS */
+  .filters{
+    margin:20px 0;
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+  }
+
+  .filter{
+    padding:10px 18px;
+    background:var(--card);
+    border-radius:20px;
+    white-space:nowrap;
+    cursor:pointer;
+    font-size:14px;
+    border:1px solid var(--border);
+    transition:0.25s;
+  }
+
+  .filter:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .filter.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:white;
+  }
+
+  /* NOTIFICATION CARDS */
+  .note-card{
+    background:var(--card);
+    padding:16px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    margin-bottom:15px;
+    display:flex;
+    gap:14px;
+    transition:0.25s;
+    cursor:pointer;
+  }
+
+  .note-card:hover{
+    background:#131c2e;
+    transform:translateY(-3px);
+  }
+
+  .icon{
+    font-size:22px;
+  }
+
+  .body .title{
+    font-size:15px;
+    font-weight:700;
+  }
+
+  .body .text{
+    opacity:0.75;
+    font-size:14px;
+    margin-top:3px;
+  }
+
+  .time{
+    font-size:12px;
+    opacity:0.55;
+    margin-top:6px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<div class="wrap">
+
+  <h1>Notifications</h1>
+
+  <div class="filters">
+    <div class="filter active">All</div>
+    <div class="filter">Messages</div>
+    <div class="filter">Followers</div>
+    <div class="filter">Comments</div>
+    <div class="filter">Jobs</div>
+    <div class="filter">Classes</div>
+    <div class="filter">Payments</div>
+  </div>
+
+  <!-- Notification Cards -->
+  <div class="note-card">
+    <div class="icon">💬</div>
+    <div class="body">
+      <div class="title">New Message</div>
+      <div class="text">@emma sent you a message</div>
+      <div class="time">2 minutes ago</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <div class="icon">❤️</div>
+    <div class="body">
+      <div class="title">New Follower</div>
+      <div class="text">@jaymusic started following you</div>
+      <div class="time">1 hour ago</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <div class="icon">📢</div>
+    <div class="body">
+      <div class="title">Class Reminder</div>
+      <div class="text">Your class starts in 30 minutes</div>
+      <div class="time">Today</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <div class="icon">💼</div>
+    <div class="body">
+      <div class="title">Job Update</div>
+      <div class="text">Your application was viewed</div>
+      <div class="time">Yesterday</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <div class="icon">💰</div>
+    <div class="body">
+      <div class="title">Payment Received</div>
+      <div class="text">You received a ₦3,000 tip</div>
+      <div class="time">2 days ago</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

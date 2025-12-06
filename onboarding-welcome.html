@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Welcome</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --accent:#ff6b00;
+  }
+
+  body{
+    background:var(--bg);
+    color:white;
+    margin:0;
+    font-family:Inter, system-ui, Arial;
+    text-align:center;
+    animation:fadeIn .6s ease;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .wrap{
+    margin-top:120px;
+    padding:20px;
+  }
+
+  h1{
+    font-size:38px;
+    font-weight:900;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+
+  p{
+    font-size:16px;
+    opacity:0.8;
+    max-width:450px;
+    margin:auto;
+    margin-top:10px;
+    line-height:1.5;
+  }
+
+  .btn{
+    margin-top:35px;
+    padding:14px 30px;
+    background:var(--accent);
+    border-radius:12px;
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+    display:inline-block;
+    transition:0.25s;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  @media(max-width:700px){
+    h1{font-size:30px;}
+    .wrap{margin-top:100px;}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <h1>Welcome to Demsify 🎶</h1>
+
+  <p>
+    The home for Nigerian musicians, students, teachers, and employers.  
+    Let's personalize your experience in a few quick steps.
+  </p>
+
+  <a href="onboarding-role.html" class="btn">Get Started</a>
+</div>
+
+</body>
+</html>

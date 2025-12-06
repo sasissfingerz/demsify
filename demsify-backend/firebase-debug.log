@@ -1,0 +1,19 @@
+[debug] [2025-11-28T11:40:03.127Z] ----------------------------------------------------------------------
+[debug] [2025-11-28T11:40:03.134Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-11-28T11:40:03.135Z] CLI Version:   14.26.0
+[debug] [2025-11-28T11:40:03.135Z] Platform:      win32
+[debug] [2025-11-28T11:40:03.135Z] Node Version:  v22.21.0
+[debug] [2025-11-28T11:40:03.136Z] Time:          Fri Nov 28 2025 03:40:03 GMT-0800 (Pacific Standard Time)
+[debug] [2025-11-28T11:40:03.136Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\HP\Demsify\demsify-backend
+

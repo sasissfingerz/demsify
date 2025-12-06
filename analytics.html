@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demsify — Analytics</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+  }
+
+  body{
+    margin:0;
+    padding:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:120px;
+    max-width:1150px;
+    padding:20px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:25px;
+  }
+
+  /* Stats Cards */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:20px;
+  }
+
+  .stat-card{
+    background:var(--card);
+    padding:20px;
+    border-radius:14px;
+    border:1px solid var(--border);
+  }
+
+  .stat-title{
+    font-size:14px;
+    opacity:0.7;
+  }
+
+  .stat-value{
+    font-size:32px;
+    font-weight:800;
+    margin-top:5px;
+    color:var(--accent);
+  }
+
+  /* Section titles */
+  h2{
+    margin-top:40px;
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:15px;
+  }
+
+  /* Lists */
+  .list{
+    background:var(--card);
+    border-radius:14px;
+    border:1px solid var(--border);
+    padding:15px;
+  }
+
+  .item{
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+  }
+
+  .item:last-child{
+    border-bottom:none;
+  }
+
+  .item-title{
+    font-size:15px;
+    font-weight:700;
+  }
+
+  .item-sub{
+    font-size:13px;
+    opacity:0.7;
+    margin-top:3px;
+  }
+
+  @media(max-width:700px){
+    h1{font-size:26px;}
+    h2{font-size:20px;}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(r => r.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<div class="wrap">
+
+  <h1>Analytics Overview</h1>
+
+  <!-- Stats -->
+  <div class="stats">
+
+    <div class="stat-card">
+      <div class="stat-title">Profile Views</div>
+      <div class="stat-value">1,204</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-title">Video Views</div>
+      <div class="stat-value">8,921</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-title">New Followers</div>
+      <div class="stat-value">147</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-title">Job Applications</div>
+      <div class="stat-value">12</div>
+    </div>
+
+  </div>
+
+  <!-- Top Videos -->
+  <h2>Top Videos</h2>
+  <div class="list">
+
+    <div class="item">
+      <div class="item-title">Fingerstyle Cover — Ed Sheeran</div>
+      <div class="item-sub">5,211 views • 321 likes • 45 comments</div>
+    </div>
+
+    <div class="item">
+      <div class="item-title">Guitar Lesson: Worship Chords</div>
+      <div class="item-sub">2,044 views • 189 likes • 17 comments</div>
+    </div>
+
+    <div class="item">
+      <div class="item-title">Live Performance — Lekki Event</div>
+      <div class="item-sub">1,666 views • 120 likes • 9 comments</div>
+    </div>
+
+  </div>
+
+  <!-- Job Performance -->
+  <h2>Job Activity</h2>
+  <div class="list">
+
+    <div class="item">
+      <div class="item-title">Live Band Guitarist</div>
+      <div class="item-sub">Viewed 19 times • 4 employers contacted you</div>
+    </div>
+
+    <div class="item">
+      <div class="item-title">Choir Trainer Application</div>
+      <div class="item-sub">Viewed 9 times • Pending response</div>
+    </div>
+
+  </div>
+
+  <!-- Marketplace -->
+  <h2>Marketplace Activity</h2>
+  <div class="list">
+
+    <div class="item">
+      <div class="item-title">Studio Microphone Listing</div>
+      <div class="item-sub">54 views • 3 chats • 1 sale</div>
+    </div>
+
+    <div class="item">
+      <div class="item-title">Acoustic Guitar (Used)</div>
+      <div class="item-sub">88 views • 5 chats • No sale yet</div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

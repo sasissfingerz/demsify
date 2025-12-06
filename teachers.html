@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demsify — Teachers Directory</title>
+
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1120;
+    --accent:#ff6b00;
+    --border:rgba(255,255,255,0.1);
+    --input:#131c2e;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Inter, system-ui, Arial;
+  }
+
+  .wrap{
+    margin-top:120px;
+    max-width:1100px;
+    padding:20px 30px;
+    margin:auto;
+  }
+
+  h1{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+
+  .sub{
+    opacity:0.7;
+    margin-bottom:25px;
+  }
+
+  /* SEARCH BAR */
+  .search-bar{
+    background:var(--card);
+    padding:12px 16px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+
+  .search-bar input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:white;
+    font-size:15px;
+  }
+
+  /* FILTERS */
+  .filters{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    margin-bottom:30px;
+  }
+
+  .filter{
+    background:var(--input);
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:14px;
+    border:1px solid var(--border);
+    cursor:pointer;
+    white-space:nowrap;
+  }
+
+  .filter.active{
+    background:var(--accent);
+    border-color:var(--accent);
+  }
+
+  .filter:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  /* GRID */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:20px;
+  }
+
+  /* TEACHER CARD */
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:16px;
+    border:1px solid var(--border);
+    transition:0.25s;
+    text-align:center;
+  }
+
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+  }
+
+  .avatar{
+    width:90px;
+    height:90px;
+    border-radius:14px;
+    object-fit:cover;
+    margin-bottom:10px;
+  }
+
+  .name{
+    font-size:17px;
+    font-weight:700;
+  }
+
+  .subject{
+    font-size:14px;
+    opacity:0.75;
+    margin-top:4px;
+  }
+
+  .stats{
+    margin-top:10px;
+    font-size:13px;
+    opacity:0.75;
+  }
+
+  .stars{
+    margin-top:6px;
+    color:#ffd700;
+  }
+
+  .btn-row{
+    margin-top:14px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+  }
+
+  .btn{
+    padding:8px 14px;
+    border-radius:10px;
+    background:var(--accent);
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  .btn-outline{
+    padding:8px 14px;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:10px;
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  .btn-outline:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  @media(max-width:700px){
+    .wrap{padding:20px;}
+    h1{font-size:26px;}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+fetch("navbar.html")
+  .then(x=>x.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="wrap">
+
+  <h1>Explore Teachers</h1>
+  <div class="sub">Find instructors for vocals, instruments, and music theory.</div>
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search teachers...">
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter active">All</div>
+    <div class="filter">Vocals</div>
+    <div class="filter">Piano</div>
+    <div class="filter">Guitar</div>
+    <div class="filter">Drums</div>
+    <div class="filter">Saxophone</div>
+    <div class="filter">Music Theory</div>
+    <div class="filter">Lagos</div>
+    <div class="filter">Abuja</div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <!-- Teacher 1 -->
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/women/12.jpg" class="avatar">
+      <div class="name">Coach Adunni</div>
+      <div class="subject">Vocal Instructor</div>
+      <div class="stats">120 students • 5 years experience</div>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Book</a>
+      </div>
+    </div>
+
+    <!-- Teacher 2 -->
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/men/10.jpg" class="avatar">
+      <div class="name">Mr. Piano</div>
+      <div class="subject">Piano Teacher</div>
+      <div class="stats">85 students • 7 years experience</div>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Book</a>
+      </div>
+    </div>
+
+    <!-- Teacher 3 -->
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/women/32.jpg" class="avatar">
+      <div class="name">Blessing Guitar</div>
+      <div class="subject">Guitar Tutor</div>
+      <div class="stats">60 students • 4 years experience</div>
+      <div class="stars">⭐⭐⭐⭐</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Book</a>
+      </div>
+    </div>
+
+    <!-- Teacher 4 -->
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/men/55.jpg" class="avatar">
+      <div class="name">Drum Master</div>
+      <div class="subject">Drum Coach</div>
+      <div class="stats">40 students • 3 years experience</div>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <div class="btn-row">
+        <a href="profile.html" class="btn">View</a>
+        <a href="#" class="btn-outline">Book</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

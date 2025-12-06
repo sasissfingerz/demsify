@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demsify — Post a Job</title>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1120;
+      --accent:#ff6b00;
+      --input:#131c2e;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:white;
+      font-family:Inter, system-ui, Arial;
+    }
+
+    .form-wrapper{
+      margin-top:120px;
+      max-width:900px;
+      margin-left:auto;
+      margin-right:auto;
+      padding:20px;
+    }
+
+    h1{
+      font-size:30px;
+      font-weight:900;
+      margin-bottom:8px;
+    }
+
+    .sub{
+      opacity:0.75;
+      margin-bottom:25px;
+    }
+
+    .form-card{
+      background:var(--card);
+      padding:22px;
+      border-radius:16px;
+      border:1px solid var(--border);
+    }
+
+    .field{
+      margin-bottom:20px;
+    }
+
+    label{
+      font-size:14px;
+      opacity:0.8;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:var(--input);
+      color:white;
+      font-size:14px;
+      outline:none;
+    }
+
+    textarea{
+      height:150px;
+      resize:none;
+    }
+
+    .btn{
+      width:100%;
+      padding:14px 24px;
+      background:var(--accent);
+      border:none;
+      color:white;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:10px;
+      transition:0.25s;
+    }
+
+    .btn:hover{
+      opacity:0.85;
+    }
+
+    @media(max-width:700px){
+      h1{font-size:26px;}
+      .form-wrapper{padding:16px;}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<section class="form-wrapper">
+
+  <h1>Post a New Job</h1>
+  <div class="sub">Find the right musician or creative talent for your project.</div>
+
+  <div class="form-card">
+
+    <div class="field">
+      <label>Job Title</label>
+      <input type="text" placeholder="e.g. Live Band Guitarist Needed">
+    </div>
+
+    <div class="field">
+      <label>Category / Skill</label>
+      <select>
+        <option>Guitarist</option>
+        <option>Vocalist</option>
+        <option>Keyboardist</option>
+        <option>Bassist</option>
+        <option>Drummer</option>
+        <option>Producer</option>
+        <option>Sound Engineer</option>
+        <option>Choir Coach</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <input type="text" placeholder="e.g. Surulere, Lagos">
+    </div>
+
+    <div class="field">
+      <label>Salary / Budget</label>
+      <input type="text" placeholder="e.g. ₦50,000 per night">
+    </div>
+
+    <div class="field">
+      <label>Availability / Schedule</label>
+      <input type="text" placeholder="e.g. Weekends only">
+    </div>
+
+    <div class="field">
+      <label>Job Description</label>
+      <textarea placeholder="Describe the job duties, required skills, experience level, working conditions, etc."></textarea>
+    </div>
+
+    <button class="btn">Post Job</button>
+
+  </div>
+
+</section>
+
+</body>
+</html>
